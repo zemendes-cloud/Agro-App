@@ -1,0 +1,123 @@
+[
+  {
+    "id": "plant-001",
+    "name": "Roseiras",
+    "species": "Rosa sp.",
+    "location": "Quintal",
+    "category": "exterior",
+    "wateringFrequency": "weekly",
+    "care": ["podar", "adubar"],
+    "summary": "Arbustos de flor do género Rosa, habituais em quintais. A lista ainda pede as variedades e as cores.",
+    "notes": "Confirmar variedades e cores"
+  },
+  {
+    "id": "plant-002",
+    "name": "Jarros",
+    "species": "Zantedeschia aethiopica",
+    "location": "Quintal",
+    "category": "exterior",
+    "wateringFrequency": "twice-weekly",
+    "care": [],
+    "summary": "Planta de quintal com flores em forma de funil. A nota da lista indica solo húmido.",
+    "notes": "Gostam de solo húmido"
+  },
+  {
+    "id": "plant-003",
+    "name": "Sardinheiras",
+    "species": "Pelargonium zonale",
+    "location": "Quintal",
+    "category": "exterior",
+    "wateringFrequency": "twice-weekly",
+    "care": ["podar", "flores secas"],
+    "summary": "Pelargónio muito usado em varandas e quintais. A identificação ainda deve ser confirmada com a avó.",
+    "notes": "Confirmar com a avó"
+  },
+  {
+    "id": "plant-004",
+    "name": "Gerânios",
+    "species": "Pelargonium sp.",
+    "location": "Quintal",
+    "category": "exterior",
+    "wateringFrequency": "twice-weekly",
+    "care": ["podar", "flores secas"],
+    "summary": "Mesmo género das sardinheiras. Falta confirmar se, no quintal, são plantas distintas.",
+    "notes": "Mesmo género das sardinheiras, confirmar se são plantas distintas"
+  },
+  {
+    "id": "plant-005",
+    "name": "Malmequeres",
+    "species": "a confirmar",
+    "location": "Quintal",
+    "category": "exterior",
+    "wateringFrequency": "weekly",
+    "care": [],
+    "summary": "Nome popular ainda sem espécie fechada. Uma hipótese anotada é Bellis perennis, mas falta confirmar.",
+    "notes": "Confirmar espécie (ex.: Bellis perennis)"
+  },
+  {
+    "id": "plant-006",
+    "name": "Gardénia",
+    "species": "Gardenia jasminoides",
+    "location": "Quintal",
+    "category": "exterior",
+    "wateringFrequency": "weekly",
+    "care": ["adubar"],
+    "summary": "Arbusto de flor branca e perfumada. A nota da lista indica solo ácido.",
+    "notes": "Gosta de solo ácido"
+  },
+  {
+    "id": "plant-007",
+    "name": "Orquídeas",
+    "species": "Orchidaceae (a confirmar)",
+    "location": "a confirmar",
+    "category": "interior",
+    "wateringFrequency": "weekly",
+    "care": [],
+    "summary": "Entrada ao nível da família. Falta a espécie e confirmar se estão em casa ou no quintal.",
+    "notes": "Ver se estão dentro de casa ou no quintal"
+  },
+  {
+    "id": "plant-008",
+    "name": "Hibisco",
+    "species": "Hibiscus rosa-sinensis",
+    "location": "Quintal",
+    "category": "exterior",
+    "wateringFrequency": "twice-weekly",
+    "care": ["podar", "adubar"],
+    "summary": "Arbusto de flor grande, frequente em jardins de exterior.",
+    "notes": ""
+  },
+  {
+    "id": "plant-009",
+    "name": "Rosas de Santa Teresinha",
+    "species": "a confirmar",
+    "location": "Quintal",
+    "category": "exterior",
+    "wateringFrequency": "weekly",
+    "care": [],
+    "summary": "Nome popular do quintal. A espécie científica ainda não está confirmada.",
+    "notes": "Nome popular, confirmar a espécie"
+  },
+  {
+    "id": "plant-010",
+    "name": "Arbustos",
+    "species": "a confirmar",
+    "location": "Quintal",
+    "category": "exterior",
+    "wateringFrequency": "weekly",
+    "care": ["podar"],
+    "summary": "Não é uma planta só. É um grupo: falta pedir à avó o nome de cada arbusto.",
+    "notes": "Genérico: pedir à avó os nomes de cada arbusto"
+  },
+  {
+    "id": "plant-011",
+    "name": "Bordões de São José",
+    "species": "a confirmar",
+    "location": "Quintal",
+    "category": "exterior",
+    "wateringFrequency": "weekly",
+    "care": [],
+    "summary": "Nome popular do quintal. A espécie científica ainda não está confirmada.",
+    "notes": "Nome popular, confirmar a espécie"
+  }
+]

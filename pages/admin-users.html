@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#4c664d">
+  <title>Agro App | Contas de trabalhadores</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/components/garden-common.css">
+  <link rel="stylesheet" href="../assets/css/components/admin-users.css">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/images/icons/icon-192x192.png">
+  <script defer src="../assets/js/pwa.js"></script>
+</head>
+<body class="garden-body admin-users-body">
+  <header class="garden-header">
+    <a class="garden-brand" href="profile.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v7m0 0c-1.6-2.7-4.3-4-7-4 0 3.7 2.3 6 7 6m0-2c1.6-2.7 4.3-4 7-4 0 3.7-2.3 6-7 6m-5 0h10l-1 8H8l-1-8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Gestão de contas</span>
+    </a>
+    <a class="admin-back-link" href="profile.html">Voltar ao perfil</a>
+  </header>
+
+  <main class="admin-users-main">
+    <header class="admin-users-heading">
+      <p class="garden-eyebrow">Área de administrador</p>
+      <h1>Contas de trabalhadores</h1>
+      <p>Consulta as contas registadas na Agro App.</p>
+    </header>
+
+    <section class="admin-users-card" aria-labelledby="accountSetupHeading">
+      <h2 id="accountSetupHeading">Criar uma conta</h2>
+      <p>Por segurança, cada pessoa cria a sua conta na página <a href="register.html">Criar conta</a>. A app nunca guarda nem define palavras-passe de outras pessoas.</p>
+      <p>As contas novas recebem o papel de trabalhador. A atribuição do papel de administrador deve ser feita por um administrador autorizado no Firebase Console.</p>
+      <p id="adminMessage" class="auth-message" role="status" aria-live="polite" hidden></p>
+    </section>
+
+    <section class="admin-users-card account-list-card" aria-labelledby="accountsHeading">
+      <h2 id="accountsHeading">Contas registadas</h2>
+      <ul id="accountList" class="account-list" aria-live="polite"></ul>
+    </section>
+    <p class="local-storage-warning">As contas e os dados da aplicação são sincronizados pelo Firebase.</p>
+  </main>
+
+  <script type="module" src="../assets/js/modules/admin-users.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#4c664d">
+  <title>Agro App | Catálogo de plantas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/components/garden-common.css">
+  <link rel="stylesheet" href="../assets/css/components/plant-catalog.css">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script defer src="../assets/js/pwa.js"></script>
+</head>
+<body class="garden-body catalog-body">
+  <header class="garden-header catalog-header">
+    <a class="catalog-back" href="plants.html" aria-label="Voltar às tuas plantas">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <div>
+      <p class="garden-eyebrow">Herbário</p>
+      <h1>Catálogo de plantas</h1>
+    </div>
+  </header>
+
+  <main class="catalog-main">
+    <section class="catalog-intro" aria-labelledby="catalogIntroTitle">
+      <p class="catalog-kicker">Descobrir e cultivar</p>
+      <h2 id="catalogIntroTitle">Encontra a próxima planta do teu jardim.</h2>
+      <p>Consulta as plantas registadas, vê o que já está anotado e o que ainda falta confirmar, e adiciona uma à tua coleção.</p>
+    </section>
+
+    <p class="catalog-source-status" id="catalogSourceStatus" role="status" aria-live="polite" hidden></p>
+
+    <section class="catalog-tools" aria-label="Pesquisar e filtrar o catálogo">
+      <label class="catalog-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="catalogSearch" type="search" placeholder="Procurar uma planta..." autocomplete="off" aria-label="Procurar no catálogo">
+      </label>
+      <div class="catalog-filters" role="group" aria-label="Filtrar por categoria">
+        <button class="catalog-filter is-active" type="button" data-category="all" aria-pressed="true">Todas</button>
+        <button class="catalog-filter" type="button" data-category="interior" aria-pressed="false">Interior</button>
+        <button class="catalog-filter" type="button" data-category="exterior" aria-pressed="false">Exterior</button>
+        <button class="catalog-filter" type="button" data-category="suculenta" aria-pressed="false">Suculentas</button>
+        <button class="catalog-filter" type="button" data-category="pending" aria-pressed="false">Por confirmar</button>
+      </div>
+      <p class="catalog-results" id="catalogResults" aria-live="polite"></p>
+    </section>
+
+    <p class="catalog-empty" id="catalogEmpty" role="status" hidden></p>
+    <section class="catalog-grid" id="catalogGrid" aria-label="Plantas disponíveis no catálogo" aria-live="polite"></section>
+    <button class="catalog-retry" id="catalogRetry" type="button" hidden>Tentar carregar novamente</button>
+  </main>
+
+  <dialog class="garden-dialog catalog-dialog" id="catalogPlantDialog" aria-labelledby="catalogDetailName">
+    <div class="garden-dialog-card catalog-dialog-card">
+      <button class="dialog-close" type="button" data-close-catalog aria-label="Fechar">×</button>
+      <img class="catalog-detail-image" id="catalogDetailImage" alt="" hidden>
+      <p class="catalog-detail-category" id="catalogDetailCategory"></p>
+      <h2 id="catalogDetailName"></h2>
+      <p class="catalog-detail-species" id="catalogDetailSpecies"></p>
+      <p class="catalog-detail-status" id="catalogDetailStatus"></p>
+      <p class="catalog-detail-summary" id="catalogDetailSummary" hidden></p>
+      <dl class="catalog-detail-facts">
+        <div id="catalogDetailLocationRow">
+          <dt>Local anotado</dt>
+          <dd id="catalogDetailLocation"></dd>
+        </div>
+        <div id="catalogDetailWateringRow" hidden>
+          <dt>Rega anotada</dt>
+          <dd id="catalogDetailWatering"></dd>
+        </div>
+        <div id="catalogDetailNotesRow" hidden>
+          <dt>Notas</dt>
+          <dd id="catalogDetailNotes"></dd>
+        </div>
+      </dl>
+      <div class="catalog-detail-care" id="catalogDetailCare" hidden>
+        <p>Cuidados anotados</p>
+        <ul id="catalogDetailCareList"></ul>
+      </div>
+      <p class="catalog-care-note">A rega e os cuidados vêm da lista registada. Confirma a identificação e as necessidades da planta antes de os copiares para o teu jardim.</p>
+      <a class="catalog-add-button" id="catalogAddButton" href="add-plant.html">Adicionar ao meu jardim</a>
+    </div>
+  </dialog>
+
+  <script type="module" src="../assets/js/modules/plant-catalog.js"></script>
+</body>
+</html>
