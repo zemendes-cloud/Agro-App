@@ -4,21 +4,23 @@
 
 ## 1. Onde ficámos
 
-**Feito**
+**Feito no código**
 - Estrutura `Agro-app/` criada (index, manifest, sw, assets, pages).
-- Projeto Firebase **`agro-app-cde1c`** criado, app web registada, Firestore criado (`(default)`, edição Standard, modo de produção).
-- `assets/js/modules/firebase-config.js` ligado ao projeto novo (Firestore com cache offline + Auth).
+- App web configurada para o projeto Firebase **`agro-app-f88c2`** em `assets/js/modules/firebase-config.js`.
+- Registo e login com Firebase Authentication; perfis e plantas/tarefas em Firestore; fotografias em Storage.
+- Migração inicial de plantas e tarefas locais para uma conta Firebase correspondente.
+- `firebase.json` e `.firebaserc` configurados para Firebase Hosting, Firestore Rules e Storage Rules.
 - Lista das 11 plantas da avó em `plants-seed.json` (e `plantas-avo.xlsx/.csv`, enviados na conversa).
 - `seed.html`: página que grava as plantas no Firestore (corre-se uma vez).
 - `firestore.rules`: regras com dois papéis (`user` e `admin`) e catálogo partilhado.
 
-**Ainda NÃO feito**
-- Authentication (E-mail/senha) ativado na consola.
-- Regras publicadas na consola.
-- Nenhuma planta carregada; a app ainda **não lê** do Firebase (continua com `localStorage` na versão antiga).
-- Login, registo, perfil, calendário e página de administração ligados ao Firebase.
+**Ainda por fazer/verificar na consola**
+- Confirmar que Authentication (E-mail/palavra-passe), Firestore e Storage estão ativos no projeto `agro-app-f88c2`.
+- Publicar as regras de Firestore e Storage.
+- Publicar o site no Firebase Hosting; a CLI não está instalada neste ambiente.
+- Criar uma conta Firebase e promover o primeiro administrador em `users/{uid}.role`.
+- Confirmar/carregar as plantas da avó no catálogo; a interface do catálogo ainda não foi ligada.
 - Ícones `icon-192x192.png` e `icon-512x512.png` copiados para `Agro-app/assets/images/icons/`.
-- Migração do resto da versão antiga (ver o prompt do agente).
 
 **Pontos de atenção**
 - O ficheiro duplicado `assets/js/modules/firebase_configuration.js` foi removido; a app usa `assets/js/modules/firebase-config.js`.
@@ -50,27 +52,24 @@ As palavras-passe **nunca** vão para o Firestore.
 ## 4. Passos por ordem
 
 ### Passo 1: Consola do Firebase
-- [ ] **Authentication** (menu Segurança) > Começar > Método de login > ativar **E-mail/senha**.
-- [ ] **Firestore > Regras**: colar as regras finais de `firestore.rules` (parte de cima do ficheiro) e publicar.
+- [ ] No projeto `agro-app-f88c2`, ativar **Authentication > E-mail/palavra-passe**.
+- [ ] Criar a base de dados Firestore e publicar as regras finais de `firestore.rules`.
+- [ ] Inicializar Storage e publicar as regras de `storage.rules`.
 
 ### Passo 2: Carregar as plantas da avó
 - [ ] Confirmar com a avó as espécies marcadas "a confirmar" e preencher `notes` em `plants-seed.json`. Tirar uma foto por planta.
-- [ ] Ajustar `seed.html` para gravar em `catalog/` em vez de `plants/` (pedir-me, ou trocar `"plants"` por `"catalog"` na linha do `setDoc`).
-- [ ] Publicar as **regras temporárias** (estão em comentário no fim de `firestore.rules`, para `catalog`).
-- [ ] Abrir `seed.html` com **Live Server** (extensão do VS Code). Não abrir com duplo clique (`file://` não funciona com módulos).
+- [ ] Abrir `seed.html` localmente com **Live Server**, depois de iniciar sessão com uma conta administradora. Não abrir com duplo clique (`file://` não funciona com módulos).
 - [ ] Clicar em "Carregar plantas" e confirmar 11 linhas `OK`.
 - [ ] Em **Firestore > Dados**, ver a coleção `catalog` com 11 documentos.
-- [ ] **Voltar logo às regras finais** e publicar.
+- [ ] Manter sempre as regras finais de `firestore.rules`; `seed.html` não precisa de regras de escrita abertas.
 
 ### Passo 3: Registo e login
-- [ ] Módulo `assets/js/modules/auth.js`: `createUserWithEmailAndPassword`, `signInWithEmailAndPassword`, `signOut`, `onAuthStateChanged`.
-- [ ] No registo, criar `users/{uid}` com `role: "user"` (é o único valor que as regras aceitam).
-- [ ] Ligar `pages/login.html` e `pages/register.html`.
-- [ ] Criar uma conta tua e, na consola, em **Firestore > users > (o teu uid)**, mudar `role` para `admin`. É assim que surge o primeiro administrador.
+- [ ] Testar o registo/login Firebase em `pages/login.html` e `pages/register.html`.
+- [ ] Criar uma conta e, em **Firestore > users > (o teu uid)**, mudar `role` para `admin` para criar o primeiro administrador.
 
 ### Passo 4: Mostrar o catálogo
-- [ ] Ler `catalog/` e mostrar as plantas na página de plantas.
-- [ ] Testar em modo offline (DevTools > Network > Offline): as plantas devem continuar a aparecer.
+- [x] Integrar a coleção pública `catalog/` na página `pages/plant-catalog.html`, com pesquisa, filtros e ligação para adicionar ao jardim. Se o Firestore estiver vazio ou indisponível, a interface identifica que está a mostrar a lista local de pesquisa.
+- [ ] Confirmar que as 11 plantas foram carregadas em Firestore e testar o catálogo online e offline.
 
 ### Passo 5: Jardim do utilizador
 - [ ] "Adicionar planta" grava em `users/{uid}/plants`.
@@ -89,7 +88,8 @@ As palavras-passe **nunca** vão para o Firestore.
 ### Passo 8: PWA e publicação
 - [ ] Copiar os ícones PNG para `assets/images/icons/` e acrescentá-los à lista do `sw.js`.
 - [ ] Confirmar que o `sw.js` só lista ficheiros que existem.
-- [ ] Publicar com **GitHub Pages** (ou Firebase Hosting, endereço `https://`). A PWA só se instala em `https://`.
+- [ ] Instalar a CLI com `npm install -g firebase-tools`, executar `firebase login` e publicar com `firebase deploy --only hosting,firestore:rules,storage`.
+- [ ] Confirmar o domínio de Hosting em **Authentication > Settings > Authorized domains**. A PWA só se instala em `https://`.
 - [ ] Em **Authentication > Definições > Domínios autorizados**, acrescentar o domínio onde a app fica publicada.
 - [ ] Testar no telemóvel: instalar, registar, ver plantas, modo offline.
 
@@ -103,6 +103,6 @@ Se continuares na mesma conversa, basta dizeres em que passo estás.
 
 ## 6. Dados do projeto
 
-- Projeto Firebase: `agro-app-cde1c`
+- Projeto Firebase: `agro-app-f88c2`
 - Pasta: `...\App Herbanário\aplicação\app\Agro-app\`
 - Versão antiga para consulta: `Agro-app\versão antiga (github)\`

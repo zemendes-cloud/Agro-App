@@ -61,6 +61,65 @@
   display: none;
 }
 
+.plants-catalog-link {
+  min-height: 82px;
+  margin: 0 0 22px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid rgba(47, 76, 57, 0.13);
+  border-radius: 17px;
+  background: linear-gradient(110deg, #f1f6ed, #fff);
+  color: #244b32;
+  text-decoration: none;
+  box-shadow: 0 7px 19px rgba(32, 42, 35, 0.045);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.plants-catalog-link:hover,
+.plants-catalog-link:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(32, 42, 35, 0.08);
+}
+
+.plants-catalog-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  flex: 0 0 44px;
+  place-items: center;
+  border-radius: 14px;
+  background: #dcebd4;
+  color: #426743;
+  font-size: 1.45rem;
+}
+
+.plants-catalog-copy {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.plants-catalog-copy strong {
+  color: #183a27;
+  font: 600 1.05rem 'Playfair Display', serif;
+}
+
+.plants-catalog-copy > span {
+  color: #6b756d;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.plants-catalog-arrow {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  margin-left: auto;
+  color: #52714f;
+}
+
 .plant-filter {
   min-height: 42px;
   padding: 0 18px;
@@ -213,6 +272,12 @@
 .plants-add-fab:focus-visible {
   transform: translateY(-2px);
   box-shadow: 0 12px 22px rgba(29, 57, 40, 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plants-catalog-link {
+    transition: none;
+  }
 }
 
 .plants-add-fab svg {

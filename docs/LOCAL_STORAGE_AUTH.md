@@ -1,19 +1,9 @@
-# Contas locais da Agro App
+# Migração das contas locais da Agro App
 
-Neste protótipo, as contas e a sessão são guardadas no `localStorage` do navegador. Não é necessária uma base de dados nem uma configuração Firebase. Os dados existem apenas neste navegador e não são sincronizados entre dispositivos.
+A versão antiga guardava contas e sessões em `localStorage`. Essa autenticação local foi substituída pelo Firebase Authentication com e-mail e palavra-passe.
 
-## Registo e primeiro acesso
+As contas antigas não são migradas: os hashes de palavra-passe locais não podem ser usados como credenciais Firebase. Cada pessoa deve criar uma conta nova na página **Criar conta**. O papel inicial é trabalhador (`user` no Firestore); o primeiro administrador deve ser promovido manualmente em `users/{uid}` na Firebase Console.
 
-O administrador local é criado automaticamente no primeiro acesso. O registo público cria apenas contas de trabalhador. As contas e sessões ficam guardadas apenas no navegador atual.
+As plantas e tarefas que já existiam neste navegador podem ser enviadas para a primeira conta Firebase que iniciar sessão com o mesmo e-mail. As imagens locais são enviadas para Firebase Storage. Depois da migração, a conta Firebase controla o acesso e os dados ficam associados ao UID.
 
-Cria uma conta na página **Registar**. A aplicação confirma **“Conta criada com sucesso!”** e encaminha-te para o início de sessão; usa o mesmo e-mail e palavra-passe para entrar. As contas ficam associadas ao armazenamento local deste navegador e endereço da aplicação.
-
-## Acesso de demonstração
-
-A página de início de sessão disponibiliza a conta `teste@teste.pt` com a palavra-passe `Teste-123`. Esta conta está definida na aplicação e não precisa de ser criada na lista local de utilizadores, por isso pode iniciar sessão em qualquer dispositivo que tenha esta versão da app. O endereço está reservado e não pode ser usado para criar outra conta.
-
-A conta de demonstração tem permissões de trabalhador. A sessão, as plantas e os restantes dados continuam guardados localmente em cada dispositivo e não são sincronizados entre dispositivos.
-
-As palavras-passe são guardadas como hashes PBKDF2 no navegador. Mesmo assim, o `localStorage` e o código da aplicação não fornecem autenticação segura: alguém com acesso ao navegador pode inspecionar ou alterar os dados. Usa este modo apenas para desenvolvimento/demonstração; para utilização real, migra a autenticação e as permissões para um servidor com base de dados.
-
-As páginas de autenticação carregam scripts clássicos em vez de módulos ES, para não dependerem da política CORS que alguns navegadores aplicam a ficheiros abertos diretamente com `file://`. Para a API Web Crypto e a instalação PWA, abre a aplicação através de HTTPS ou de `http://localhost` (por exemplo, com a extensão Live Server do VS Code). Limpar os dados do site apaga as contas e cria novamente a conta inicial de administrador.
+O antigo acesso de demonstração `teste@teste.pt` já não autentica na aplicação.

@@ -29,7 +29,8 @@
   </header>
 
   <main class="add-plant-main">
-    <form id="addPlantForm" class="add-plant-form">
+    <form id="addPlantForm" class="add-plant-form" novalidate>
+      <p class="catalog-prefill-note" id="catalogPrefillNote" role="status" hidden></p>
       <label class="plant-photo-picker" for="plantPhoto">
         <input id="plantPhoto" name="photo" type="file" accept="image/*">
         <img id="plantPhotoPreview" alt="" hidden>
@@ -69,6 +70,7 @@
       <label class="add-plant-field">
         <span>Frequência de rega</span>
         <select id="wateringFrequency" name="wateringFrequency" required>
+          <option value="" disabled>Escolhe após pesquisar...</option>
           <option value="daily">Todos os dias</option>
           <option value="twice-weekly">2x por semana</option>
           <option value="weekly" selected>1x por semana</option>
@@ -98,6 +100,7 @@
         </div>
       </fieldset>
 
+      <p class="add-plant-saving" id="addPlantSaving" role="status" aria-live="polite" hidden>A guardar a planta na tua coleção…</p>
       <p class="add-plant-error" id="addPlantError" role="alert" aria-live="polite" hidden></p>
       <button class="add-plant-save" type="submit">
         Guardar
@@ -114,6 +117,6 @@
     <a class="garden-nav-item" href="profile.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21a8 8 0 0 1 16 0m-16 0h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Perfil</span></a>
   </nav>
 
-  <script src="../assets/js/modules/add-plant.js"></script>
+  <script type="module" src="../assets/js/modules/add-plant.js"></script>
 </body>
 </html>

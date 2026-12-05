@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#4c664d">
+  <title>Agro App | Catálogo de plantas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/components/garden-common.css">
+  <link rel="stylesheet" href="../assets/css/components/plant-catalog.css">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script defer src="../assets/js/pwa.js"></script>
+</head>
+<body class="garden-body catalog-body">
+  <header class="garden-header catalog-header">
+    <a class="catalog-back" href="plants.html" aria-label="Voltar às tuas plantas">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <div>
+      <p class="garden-eyebrow">Herbário</p>
+      <h1>Catálogo de plantas</h1>
+    </div>
+  </header>
+
+  <main class="catalog-main">
+    <section class="catalog-intro" aria-labelledby="catalogIntroTitle">
+      <p class="catalog-kicker">Descobrir e cultivar</p>
+      <h2 id="catalogIntroTitle">Encontra a próxima planta do teu jardim.</h2>
+      <p>Consulta as plantas registadas, vê o que já está anotado e o que ainda falta confirmar, e adiciona uma à tua coleção.</p>
+    </section>
+
+    <button class="catalog-create-button" id="catalogCreateButton" type="button" hidden>Adicionar planta ao catálogo</button>
+    <p class="catalog-source-status" id="catalogSourceStatus" role="status" aria-live="polite" hidden></p>
+
+    <section class="catalog-tools" aria-label="Pesquisar e filtrar o catálogo">
+      <label class="catalog-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="catalogSearch" type="search" placeholder="Procurar uma planta..." autocomplete="off" aria-label="Procurar no catálogo">
+      </label>
+      <div class="catalog-filters" role="group" aria-label="Filtrar por categoria">
+        <button class="catalog-filter is-active" type="button" data-category="all" aria-pressed="true">Todas</button>
+        <button class="catalog-filter" type="button" data-category="interior" aria-pressed="false">Interior</button>
+        <button class="catalog-filter" type="button" data-category="exterior" aria-pressed="false">Exterior</button>
+        <button class="catalog-filter" type="button" data-category="suculenta" aria-pressed="false">Suculentas</button>
+        <button class="catalog-filter" type="button" data-category="pending" aria-pressed="false">Por confirmar</button>
+      </div>
+      <p class="catalog-results" id="catalogResults" aria-live="polite"></p>
+    </section>
+
+    <p class="catalog-empty" id="catalogEmpty" role="status" hidden></p>
+    <section class="catalog-grid" id="catalogGrid" aria-label="Plantas disponíveis no catálogo" aria-live="polite"></section>
+    <button class="catalog-retry" id="catalogRetry" type="button" hidden>Tentar carregar novamente</button>
+  </main>
+
+  <dialog class="garden-dialog catalog-create-dialog" id="catalogCreateDialog" aria-labelledby="catalogCreateTitle">
+    <form class="garden-dialog-card catalog-create-form" id="catalogCreateForm">
+      <button class="dialog-close" type="button" data-close-catalog aria-label="Fechar">×</button>
+      <h2 id="catalogCreateTitle">Adicionar planta ao catálogo</h2>
+      <label>
+        Nome comum
+        <input id="catalogNewName" name="name" type="text" maxlength="60" required>
+      </label>
+      <label>
+        Espécie científica (se conhecida)
+        <input id="catalogNewSpecies" name="species" type="text" maxlength="100">
+      </label>
+      <label>
+        Categoria
+        <select id="catalogNewCategory" name="category" required>
+          <option value="" selected disabled>Escolhe uma categoria</option>
+          <option value="interior">Interior</option>
+          <option value="exterior">Exterior</option>
+          <option value="suculenta">Suculenta</option>
+        </select>
+      </label>
+      <label>
+        Local habitual (opcional)
+        <input id="catalogNewLocation" name="location" type="text" maxlength="60">
+      </label>
+      <label>
+        Descrição (opcional)
+        <textarea id="catalogNewSummary" name="summary" maxlength="300" rows="3"></textarea>
+      </label>
+      <label>
+        Notas (opcional)
+        <textarea id="catalogNewNotes" name="notes" maxlength="300" rows="2"></textarea>
+      </label>
+      <label>
+        Cuidados anotados (opcional, separados por vírgulas)
+        <input id="catalogNewCare" name="care" type="text" maxlength="200" placeholder="Ex.: podar, remover flores secas">
+      </label>
+      <label>
+        Frequência de rega (opcional)
+        <select id="catalogNewWatering" name="wateringFrequency">
+          <option value="">Por confirmar</option>
+          <option value="daily">Todos os dias</option>
+          <option value="twice-weekly">2x por semana</option>
+          <option value="weekly">1x por semana</option>
+          <option value="biweekly">A cada 15 dias</option>
+          <option value="monthly">1x por mês</option>
+        </select>
+      </label>
+      <p class="catalog-create-error" id="catalogCreateError" role="alert" hidden></p>
+      <div class="catalog-create-actions">
+        <button class="catalog-create-cancel" type="button" data-close-catalog>Cancelar</button>
+        <button class="catalog-create-submit" type="submit">Guardar no catálogo</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="../assets/js/modules/plant-catalog.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#4c664d">
+  <title>Ficha da planta | Agro App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/components/garden-common.css">
+  <link rel="stylesheet" href="../assets/css/components/plant-catalog.css">
+  <link rel="stylesheet" href="../assets/css/components/plant-detail.css">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <script defer src="../assets/js/pwa.js"></script>
+</head>
+<body class="garden-body catalog-body">
+  <header class="garden-header catalog-header">
+    <a class="catalog-back" href="plant-catalog.html" aria-label="Voltar ao catálogo de plantas">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <div>
+      <p class="garden-eyebrow">Catálogo</p>
+      <h1 id="plantDetailHeaderName">Ficha da planta</h1>
+    </div>
+  </header>
+
+  <main class="plant-detail-main">
+    <p class="plant-detail-source" id="plantDetailSourceStatus" role="status" aria-live="polite">A carregar a ficha...</p>
+
+    <div class="plant-detail-layout" id="plantDetailContent" hidden>
+      <section class="plant-detail-gallery" aria-label="Galeria de fotografias">
+        <div class="plant-gallery-stage" id="plantGalleryStage" tabindex="0" role="region" aria-roledescription="carrossel" aria-label="Galeria de fotografias da planta">
+          <img class="plant-gallery-image" id="plantGalleryImage" alt="">
+          <button class="plant-gallery-arrow plant-gallery-previous" id="plantGalleryPrevious" type="button" aria-label="Fotografia anterior" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="plant-gallery-arrow plant-gallery-next" id="plantGalleryNext" type="button" aria-label="Fotografia seguinte" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <p class="plant-gallery-caption" id="plantGalleryCaption" aria-live="polite" hidden></p>
+        <p class="plant-gallery-counter" id="plantGalleryCounter" aria-live="polite"></p>
+        <div class="plant-gallery-dots" id="plantGalleryDots" role="group" aria-label="Escolher fotografia"></div>
+      </section>
+
+      <article class="plant-detail-info">
+        <p class="plant-detail-category" id="plantDetailCategory"></p>
+        <h2 class="plant-detail-title" id="plantDetailTitle"></h2>
+        <p class="plant-detail-species" id="plantDetailSpecies"></p>
+        <p class="plant-detail-identification" id="plantDetailIdentification"></p>
+        <p class="plant-detail-summary" id="plantDetailSummary" hidden></p>
+
+        <dl class="plant-detail-facts">
+          <div>
+            <dt>Local anotado</dt>
+            <dd id="plantDetailLocation"></dd>
+          </div>
+          <div id="plantDetailWateringRow" hidden>
+            <dt>Rega anotada</dt>
+            <dd id="plantDetailWatering"></dd>
+          </div>
+          <div id="plantDetailNotesRow" hidden>
+            <dt>Notas</dt>
+            <dd id="plantDetailNotes"></dd>
+          </div>
+        </dl>
+
+        <section class="plant-detail-care" id="plantDetailCare" hidden>
+          <h3>Cuidados anotados</h3>
+          <ul id="plantDetailCareList"></ul>
+        </section>
+        <section class="plant-detail-guide" id="plantDetailGuide" hidden>
+          <h3>Guia de cuidados</h3>
+          <div class="plant-detail-guide-list" id="plantDetailGuideList"></div>
+        </section>
+        <section class="plant-detail-history" id="plantDetailHistory" hidden>
+          <h3>Um pouco de história</h3>
+          <p id="plantDetailHistoryText"></p>
+        </section>
+        <p class="plant-detail-note">Estas orientações podem variar consoante a variedade, o clima e as condições de cultivo. Confirma a identificação e as necessidades da planta antes de as aplicares no teu jardim.</p>
+        <a class="plant-detail-add-button" id="plantDetailAddButton" href="add-plant.html">Adicionar ao meu jardim</a>
+      </article>
+    </div>
+
+    <div class="plant-detail-error" id="plantDetailError" role="alert" hidden>
+      <p id="plantDetailErrorMessage"></p>
+      <a href="plant-catalog.html">Voltar ao catálogo</a>
+    </div>
+  </main>
+
+  <script type="module" src="../assets/js/modules/plant-detail.js"></script>
+</body>
+</html>

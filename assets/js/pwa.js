@@ -1,4 +1,8 @@
 (() => {
+  import("./modules/firebase-config.js").catch((error) => {
+    console.error("[Agro App] Falha ao inicializar o Firebase:", error);
+  });
+
   let deferredInstallPrompt;
   const installButton = document.getElementById("installAppButton");
   const installDialog = document.getElementById("installDialog");

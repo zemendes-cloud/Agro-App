@@ -1,0 +1,23 @@
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "storage": {
+    "rules": "storage.rules"
+  },
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      ".firebaserc",
+      "firestore.rules",
+      "storage.rules",
+      "GUIAO.md",
+      "docs/**",
+      "seed.html",
+      "plantas/**",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}

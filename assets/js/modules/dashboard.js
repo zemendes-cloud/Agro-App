@@ -1,3 +1,5 @@
+import { saveUserCollection } from "./firebase-data.js";
+
 (() => {
   const CURRENT_USER_KEY = "agro_app_current_user";
   const PLANTS_KEY = "agro_app_plants";
@@ -51,12 +53,18 @@
     }
   }
 
-  function savePlants() {
+  async function savePlants() {
+    const previousValue = localStorage.getItem(PLANTS_KEY);
     try {
       localStorage.setItem(PLANTS_KEY, JSON.stringify(plants));
+      await saveUserCollection("plants", plants);
+      return true;
     } catch (error) {
-      console.error("Unable to save plants:", error);
-      showToast("Não foi possível guardar as alterações neste dispositivo.");
+      console.error("[Agro App] Não foi possível sincronizar as plantas:", error);
+      if (previousValue === null) localStorage.removeItem(PLANTS_KEY);
+      else localStorage.setItem(PLANTS_KEY, previousValue);
+      showToast("Não foi possível sincronizar as alterações com o Firebase.");
+      return false;
     }
   }
 
@@ -87,9 +95,13 @@
       favoriteButton.setAttribute("aria-label", `Remover ${plant.name} dos favoritos`);
       favoriteButton.setAttribute("aria-pressed", "true");
       favoriteButton.textContent = "♡";
-      favoriteButton.addEventListener("click", () => {
+      favoriteButton.addEventListener("click", async () => {
+        const previousFavorite = plant.favorite;
         plant.favorite = false;
-        savePlants();
+        if (!await savePlants()) {
+          plant.favorite = previousFavorite;
+          return;
+        }
         renderPlants();
         showToast(`${plant.name} removida dos favoritos.`);
       });

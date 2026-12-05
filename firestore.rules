@@ -48,13 +48,3 @@ service cloud.firestore {
     }
   }
 }
-
-// REGRAS TEMPORÁRIAS (só para correr o seed.html uma vez; depois volta às finais):
-//
-// service cloud.firestore {
-//   match /databases/{database}/documents {
-//     match /catalog/{plantId} {
-//       allow read, write: if true;
-//     }
-//   }
-// }

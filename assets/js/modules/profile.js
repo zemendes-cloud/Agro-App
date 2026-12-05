@@ -1,3 +1,6 @@
+import { saveUserProfile } from "./firebase-data.js";
+import { signOutAccount } from "./firebase-auth.js";
+
 (() => {
   const CURRENT_USER_KEY = "agro_app_current_user";
   const PLANTS_KEY = "agro_app_plants";
@@ -61,18 +64,19 @@
     document.getElementById("profileNameInput").focus();
   });
 
-  document.getElementById("profileEditForm").addEventListener("submit", (event) => {
+  document.getElementById("profileEditForm").addEventListener("submit", async (event) => {
     event.preventDefault();
     const name = document.getElementById("profileNameInput").value.trim();
     if (!name) return;
     const previousName = user.name;
     user.name = name;
     try {
+      await saveUserProfile({ name });
       localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(user));
     } catch (error) {
-      console.error("Unable to update the profile name:", error);
+      console.error("[Agro App] Não foi possível atualizar o perfil Firebase:", error);
       user.name = previousName;
-      showToast("Não foi possível guardar o nome neste dispositivo.");
+      showToast("Não foi possível sincronizar o nome com o Firebase.");
       return;
     }
     refreshName();
@@ -109,8 +113,13 @@
     });
   });
 
-  document.getElementById("logoutButton").addEventListener("click", () => {
-    localStorage.removeItem(CURRENT_USER_KEY);
-    window.location.href = "login.html";
+  document.getElementById("logoutButton").addEventListener("click", async () => {
+    try {
+      await signOutAccount();
+      window.location.href = "login.html";
+    } catch (error) {
+      console.error("[Agro App] Não foi possível terminar sessão no Firebase:", error);
+      showToast("Não foi possível terminar sessão. Tenta novamente.");
+    }
   });
 })();

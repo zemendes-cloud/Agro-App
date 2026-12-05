@@ -42,6 +42,15 @@
       </div>
     </section>
 
+    <a class="plants-catalog-link" href="plant-catalog.html">
+      <span class="plants-catalog-icon" aria-hidden="true">✦</span>
+      <span class="plants-catalog-copy">
+        <strong>Explorar catálogo</strong>
+        <span>Descobre plantas e adiciona-as ao teu jardim</span>
+      </span>
+      <svg class="plants-catalog-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+
     <section class="plant-list" id="plantList" aria-label="Lista de plantas" aria-live="polite"></section>
     <p class="plants-empty" id="plantsEmpty" hidden>Não encontrámos plantas com estes critérios.</p>
   </main>
@@ -139,6 +148,6 @@
     </div>
   </dialog>
 
-  <script src="../assets/js/modules/plants.js"></script>
+  <script type="module" src="../assets/js/modules/plants.js"></script>
 </body>
 </html>

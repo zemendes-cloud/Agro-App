@@ -1,3 +1,5 @@
+import { saveUserCollection } from "./firebase-data.js";
+
 (() => {
   const CURRENT_USER_KEY = "agro_app_current_user";
   const TASKS_KEY = "agro_app_care_tasks";
@@ -5,6 +7,7 @@
   const SAMPLE_TASKS_MIGRATED_KEY = "agro_app_sample_tasks_migrated";
   const CARE_SCHEDULE_MIGRATED_KEY = "agro_app_care_schedule_migrated";
   const MONTH_END_SCHEDULE_MIGRATED_KEY = "agro_app_month_end_schedule_migrated";
+  let tasksChangedDuringLoad = false;
   const fallbackPlants = [
     {
       id: "monstera",
@@ -159,6 +162,7 @@
           image: plant.image,
           done: false
         });
+        tasksChangedDuringLoad = true;
         existingIds.add(sampleTask.id);
       }
 
@@ -237,6 +241,7 @@
           type: "water",
           done: false
         });
+        tasksChangedDuringLoad = true;
       }
 
       for (const [index, sampleTask] of sampleTasks.entries()) {
@@ -260,6 +265,7 @@
           type: "care",
           done: false
         });
+        tasksChangedDuringLoad = true;
       }
 
       try {
@@ -366,6 +372,7 @@
           type: "care",
           done: false
         });
+        tasksChangedDuringLoad = true;
         scheduleChanged = true;
       }
 
@@ -388,6 +395,7 @@
           type: "water",
           done: false
         });
+        tasksChangedDuringLoad = true;
         scheduleChanged = true;
       }
 
@@ -418,6 +426,7 @@
     }
 
     if (!Array.isArray(storedTasks)) {
+      tasksChangedDuringLoad = true;
       try {
         localStorage.setItem(TASKS_KEY, JSON.stringify(tasks));
       } catch (error) {
@@ -429,6 +438,12 @@
   }
 
   let tasks = loadTasks();
+  if (tasksChangedDuringLoad) {
+    saveUserCollection("tasks", tasks).catch((error) => {
+      console.error("[Agro App] Não foi possível sincronizar o calendário:", error);
+      showToast("As tarefas foram guardadas neste dispositivo, mas não sincronizadas com o Firebase.");
+    });
+  }
   const monthHeading = document.getElementById("calendarMonth");
   const daysContainer = document.getElementById("calendarDays");
   const taskList = document.getElementById("taskList");
@@ -436,13 +451,17 @@
   const pendingCount = document.getElementById("pendingCount");
   const tasksHeading = document.getElementById("tasksHeading");
 
-  function saveTasks() {
+  async function saveTasks() {
+    const previousValue = localStorage.getItem(TASKS_KEY);
     try {
       localStorage.setItem(TASKS_KEY, JSON.stringify(tasks));
+      await saveUserCollection("tasks", tasks);
       return true;
     } catch (error) {
-      console.error("Unable to save care tasks:", error);
-      showToast("Não foi possível guardar esta alteração neste dispositivo.");
+      console.error("[Agro App] Não foi possível sincronizar as tarefas:", error);
+      if (previousValue === null) localStorage.removeItem(TASKS_KEY);
+      else localStorage.setItem(TASKS_KEY, previousValue);
+      showToast("Não foi possível sincronizar esta alteração com o Firebase.");
       return false;
     }
   }
@@ -537,10 +556,10 @@
         check.append(path);
         completeButton.append(check);
       }
-      completeButton.addEventListener("click", () => {
+      completeButton.addEventListener("click", async () => {
         const previousState = task.done;
         task.done = !task.done;
-        if (!saveTasks()) {
+        if (!await saveTasks()) {
           task.done = previousState;
           return;
         }

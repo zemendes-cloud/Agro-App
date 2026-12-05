@@ -1,3 +1,5 @@
+import { deletePlantImage, saveUserCollection } from "./firebase-data.js";
+
 (() => {
   const CURRENT_USER_KEY = "agro_app_current_user";
   const PLANTS_KEY = "agro_app_plants";
@@ -53,6 +55,8 @@
   const detailDialog = document.getElementById("plantDetailDialog");
   let activeCategory = "all";
   let toastTimer;
+  let plantsChangedDuringLoad = false;
+  let tasksChangedDuringLoad = false;
 
   if (!currentUser) {
     window.location.replace("menu.html");
@@ -102,6 +106,7 @@
         const normalizedName = demoPlant.name.trim().toLocaleLowerCase("pt-PT");
         if (knownIds.has(String(demoPlant.id)) || knownNames.has(normalizedName)) continue;
         plants.push({ ...demoPlant });
+        plantsChangedDuringLoad = true;
         knownIds.add(String(demoPlant.id));
         knownNames.add(normalizedName);
       }
@@ -153,6 +158,7 @@
     if (tasksChanged) {
       try {
         localStorage.setItem(TASKS_KEY, JSON.stringify(tasks));
+        tasksChangedDuringLoad = true;
       } catch (error) {
         console.error("Unable to link existing care tasks to plants:", error);
       }
@@ -162,14 +168,30 @@
   }
 
   let plants = loadPlants();
+  if (plantsChangedDuringLoad) {
+    saveUserCollection("plants", plants).catch((error) => {
+      console.error("[Agro App] Não foi possível sincronizar plantas migradas:", error);
+      showToast("Algumas plantas antigas não foram sincronizadas com o Firebase.");
+    });
+  }
+  if (tasksChangedDuringLoad) {
+    saveUserCollection("tasks", readJson(TASKS_KEY, [])).catch((error) => {
+      console.error("[Agro App] Não foi possível sincronizar tarefas migradas:", error);
+      showToast("Algumas tarefas antigas não foram sincronizadas com o Firebase.");
+    });
+  }
 
-  function savePlants() {
+  async function savePlants() {
+    const previousValue = localStorage.getItem(PLANTS_KEY);
     try {
       localStorage.setItem(PLANTS_KEY, JSON.stringify(plants));
+      await saveUserCollection("plants", plants);
       return true;
     } catch (error) {
-      console.error("Unable to save plants:", error);
-      showToast("Não foi possível guardar as alterações neste dispositivo.");
+      console.error("[Agro App] Não foi possível sincronizar as plantas:", error);
+      if (previousValue === null) localStorage.removeItem(PLANTS_KEY);
+      else localStorage.setItem(PLANTS_KEY, previousValue);
+      showToast("Não foi possível sincronizar as alterações com o Firebase.");
       return false;
     }
   }
@@ -192,7 +214,7 @@
     }).filter((index) => index >= 0);
   }
 
-  function updateRelatedTasks(plant, updatedPlant) {
+  async function updateRelatedTasks(plant, updatedPlant) {
     const stored = localStorage.getItem(TASKS_KEY);
     if (stored === null) return;
     const tasks = JSON.parse(stored);
@@ -218,9 +240,15 @@
       };
     });
     localStorage.setItem(TASKS_KEY, JSON.stringify(updatedTasks));
+    try {
+      await saveUserCollection("tasks", updatedTasks);
+    } catch (error) {
+      localStorage.setItem(TASKS_KEY, stored);
+      throw error;
+    }
   }
 
-  function removeRelatedTasks(plant) {
+  async function removeRelatedTasks(plant) {
     const stored = localStorage.getItem(TASKS_KEY);
     if (stored === null) return;
     const tasks = JSON.parse(stored);
@@ -231,6 +259,12 @@
     const relatedIndexes = new Set(getRelatedTasks(plant));
     const remainingTasks = tasks.filter((task, index) => !relatedIndexes.has(index));
     localStorage.setItem(TASKS_KEY, JSON.stringify(remainingTasks));
+    try {
+      await saveUserCollection("tasks", remainingTasks);
+    } catch (error) {
+      localStorage.setItem(TASKS_KEY, stored);
+      throw error;
+    }
   }
 
   function showToast(text) {
@@ -293,7 +327,6 @@
       plantList.append(card);
     });
 
-    savePlants();
   }
 
   function openPlantDetails(plant) {
@@ -325,7 +358,7 @@
     document.getElementById("editPlantName").focus();
   }
 
-  function savePlantEdits(event) {
+  async function savePlantEdits(event) {
     event.preventDefault();
     const plantIndex = plants.findIndex((item) => String(item.id) === detailDialog.dataset.plantId);
     const errorMessage = document.getElementById("plantEditError");
@@ -355,13 +388,13 @@
     }
 
     plants[plantIndex] = updatedPlant;
-    if (!savePlants()) {
+    if (!await savePlants()) {
       plants[plantIndex] = previousPlant;
       return;
     }
     let taskSyncFailed = false;
     try {
-      updateRelatedTasks(previousPlant, updatedPlant);
+      await updateRelatedTasks(previousPlant, updatedPlant);
     } catch (error) {
       console.error("Unable to update related care tasks:", error);
       taskSyncFailed = true;
@@ -380,27 +413,36 @@
     document.getElementById("deletePlantDialog").showModal();
   }
 
-  function deleteSelectedPlant() {
+  async function deleteSelectedPlant() {
     const plantIndex = plants.findIndex((item) => String(item.id) === detailDialog.dataset.plantId);
     if (plantIndex < 0) return;
 
     const [deletedPlant] = plants.splice(plantIndex, 1);
-    if (!savePlants()) {
+    if (!await savePlants()) {
       plants.splice(plantIndex, 0, deletedPlant);
       return;
     }
     let taskSyncFailed = false;
     try {
-      removeRelatedTasks(deletedPlant);
+      await removeRelatedTasks(deletedPlant);
     } catch (error) {
       console.error("Unable to remove related care tasks:", error);
       taskSyncFailed = true;
     }
+    let imageCleanupFailed = false;
+    if (deletedPlant.image?.includes("firebasestorage.googleapis.com")) {
+      try {
+        await deletePlantImage(deletedPlant.id);
+      } catch (error) {
+        console.error("[Agro App] Não foi possível remover a fotografia da planta:", error);
+        imageCleanupFailed = true;
+      }
+    }
     document.getElementById("deletePlantDialog").close();
     detailDialog.close();
     renderPlants();
-    showToast(taskSyncFailed
-      ? "A planta foi eliminada, mas não foi possível atualizar as tarefas do calendário."
+    showToast(taskSyncFailed || imageCleanupFailed
+      ? "A planta foi eliminada, mas alguns dados relacionados não foram sincronizados."
       : `${deletedPlant.name} foi eliminada do teu jardim.`);
   }
 

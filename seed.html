@@ -13,14 +13,15 @@
 </head>
 <body>
   <h1>Carregar catálogo</h1>
-  <p>Grava as plantas de <code>plants-seed.json</code> na coleção <code>catalog</code> do Firestore. Pode ser corrido mais de uma vez: cada planta usa o seu id e é só atualizada.</p>
-  <p><strong>Só funciona com as regras temporárias publicadas.</strong> Depois de carregar, volta às regras finais.</p>
+  <p>Carrega as plantas de <code>plants-seed.json</code> para a coleção <code>catalog</code> do Firestore. As fotografias ficam nos ficheiros estáticos servidos pelo Firebase Hosting; não é necessário ativar o Firebase Storage.</p>
+  <p><strong>Inicia sessão com uma conta administradora.</strong> As regras finais do Firestore continuam ativas.</p>
   <button id="run">Carregar catálogo</button>
   <pre id="log">À espera.</pre>
 
   <script type="module">
-    import { db } from "./assets/js/modules/firebase-config.js";
-    import { doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-firestore.js";
+    import { auth, db } from "./assets/js/modules/firebase-config.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js";
+    import { doc, getDocFromServer, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-firestore.js";
 
     const COLLECTION = "catalog";
 
@@ -40,26 +41,54 @@
       button.disabled = true;
       log.textContent = "A ler plants-seed.json...";
       try {
+        const user = auth.currentUser || await new Promise((resolve, reject) => {
+          let unsubscribe;
+          unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+            unsubscribe();
+            resolve(currentUser);
+          }, reject);
+        });
+        if (!user) throw new Error("Inicia sessão na Agro App com uma conta administradora antes de carregar o catálogo.");
+
+        const profilePath = "users/" + user.uid;
+        const profile = await getDocFromServer(doc(db, "users", user.uid));
+        if (!profile.exists()) {
+          throw new Error("Não existe o perfil Firestore " + profilePath + " para a conta autenticada.");
+        }
+        const role = profile.data().role;
+        write("UID autenticado: " + user.uid);
+        write("Papel em " + profilePath + ": " + JSON.stringify(role) +
+          " (tipo " + typeof role + (typeof role === "string" ? ", comprimento " + role.length : "") + ").");
+        if (role !== "admin") throw new Error("A conta autenticada não tem permissões de administrador.");
+
         const response = await fetch("./plants-seed.json");
         if (!response.ok) throw new Error("Não foi possível ler plants-seed.json (" + response.status + ")");
         const plants = await response.json();
 
         for (const { id, ...data } of plants) {
-          await setDoc(doc(db, COLLECTION, id), {
+          if (!id || id.includes("/")) throw new Error("Identificador inválido para a planta " + data.name + ".");
+          const catalogData = {
             ...data,
+            image: data.image || null,
+            gallery: Array.isArray(data.gallery) ? data.gallery : [],
+            photoCaptions: Array.isArray(data.photoCaptions) ? data.photoCaptions : [],
+            careGuide: Array.isArray(data.careGuide) ? data.careGuide : [],
+            history: typeof data.history === "string" ? data.history : "",
             watering: WATERING_LABELS[data.wateringFrequency] || "",
             status: "Saudável",
-            image: null,
             updatedAt: serverTimestamp()
-          });
-          write("OK  " + data.name);
+          };
+          await setDoc(doc(db, COLLECTION, id), catalogData);
+          const photoCount = catalogData.gallery.length + (catalogData.image ? 1 : 0);
+          write("OK  " + data.name + " (" + photoCount + " fotos no Hosting, " +
+            catalogData.photoCaptions.length + " legendas).");
         }
         write("\nConcluído: " + plants.length + " plantas gravadas em '" + COLLECTION + "'.");
-        write("Agora volta às regras finais na consola.");
+        write("As imagens do catálogo continuam a ser servidas pelo Firebase Hosting.");
       } catch (error) {
         write("\nERRO: " + error.message);
         if (String(error.code).includes("permission")) {
-          write("As regras do Firestore estão a bloquear a escrita. Publica primeiro as regras temporárias para 'catalog'.");
+          write("Confirma que as regras finais estão publicadas e que a conta tem o papel 'admin'.");
         }
       } finally {
         button.disabled = false;

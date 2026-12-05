@@ -1,8 +1,10 @@
+import { deletePlantImage, saveUserCollections, uploadPlantImage } from "./firebase-data.js";
+
 (() => {
   const CURRENT_USER_KEY = "agro_app_current_user";
   const PLANTS_KEY = "agro_app_plants";
   const TASKS_KEY = "agro_app_care_tasks";
-  const fallbackImage = "https://images.unsplash.com/photo-1614594975525-e45190c55d0b?auto=format&fit=crop&w=500&q=85";
+  const fallbackImage = new URL("../../images/plant-placeholder.svg", import.meta.url).href;
   const form = document.getElementById("addPlantForm");
   const photoInput = document.getElementById("plantPhoto");
   const photoPreview = document.getElementById("plantPhotoPreview");
@@ -10,6 +12,7 @@
   const locationSelect = document.getElementById("plantLocation");
   const customLocationField = document.getElementById("customLocationField");
   const errorMessage = document.getElementById("addPlantError");
+  const savingMessage = document.getElementById("addPlantSaving");
   const saveButton = form.querySelector(".add-plant-save");
   const notificationsButton = document.getElementById("notificationsButton");
   let selectedPhoto = null;
@@ -28,6 +31,30 @@
   if (!readJson(CURRENT_USER_KEY, null)) {
     window.location.replace("menu.html");
     return;
+  }
+
+  const catalogParams = new URLSearchParams(window.location.search);
+  if (catalogParams.get("fromCatalog") === "1") {
+    const catalogName = catalogParams.get("catalogName");
+    const catalogSpecies = catalogParams.get("catalogSpecies");
+    const speciesPending = catalogParams.get("catalogSpeciesPending") === "1";
+    const catalogNotice = document.getElementById("catalogPrefillNote");
+
+    if (catalogName) {
+      document.getElementById("plantName").value = catalogName.trim().slice(0, 60);
+    }
+    if (catalogSpecies) {
+      document.getElementById("plantSpecies").value = catalogSpecies.trim().slice(0, 80);
+    }
+    document.getElementById("wateringFrequency").value = "";
+    document.querySelectorAll(".care-chip").forEach((chip) => {
+      chip.setAttribute("aria-pressed", "false");
+      chip.classList.remove("is-selected");
+    });
+    catalogNotice.textContent = speciesPending
+      ? "A espécie desta planta ainda está por confirmar. Confirma a identificação e pesquisa os cuidados antes de preencher a frequência de rega."
+      : "Confirma a identificação e pesquisa os cuidados da planta antes de preencher a frequência de rega. Os cuidados não são copiados automaticamente do catálogo.";
+    catalogNotice.hidden = false;
   }
 
   function showError(message) {
@@ -143,8 +170,15 @@
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     clearError();
+    if (!form.reportValidity()) {
+      showError("Preenche os campos obrigatórios assinalados antes de guardar.");
+      return;
+    }
+
     saveButton.disabled = true;
     saveButton.setAttribute("aria-busy", "true");
+    savingMessage.hidden = false;
+    let uploadedPlantId = null;
 
     try {
       const name = document.getElementById("plantName").value.trim();
@@ -167,6 +201,7 @@
         return;
       }
       const plants = [...previousPlants];
+      const photoData = selectedPhoto ? await compressPhoto(selectedPhoto) : null;
       const plant = {
         id: `plant-${Date.now()}`,
         name,
@@ -176,7 +211,7 @@
           ? "suculenta"
           : /varanda|jardim|exterior/.test(location.toLocaleLowerCase("pt-PT")) ? "exterior" : "interior",
         status: "Saudável",
-        image: selectedPhoto ? await compressPhoto(selectedPhoto) : fallbackImage,
+        image: photoData || fallbackImage,
         favorite: true,
         wateringFrequency: frequency,
         watering: {
@@ -208,6 +243,12 @@
         done: false
       }];
 
+      if (photoData) {
+        plant.image = await uploadPlantImage(plant.id, photoData);
+        uploadedPlantId = plant.id;
+        tasks[tasks.length - 1].image = plant.image;
+      }
+
       const previousPlantsValue = localStorage.getItem(PLANTS_KEY);
       const previousTasksValue = localStorage.getItem(TASKS_KEY);
       try {
@@ -215,6 +256,11 @@
         localStorage.setItem(TASKS_KEY, JSON.stringify(tasks));
       } catch (error) {
         console.error("Unable to save the new plant:", error);
+        if (uploadedPlantId) {
+          await deletePlantImage(uploadedPlantId).catch((cleanupError) => {
+            console.error("[Agro App] Não foi possível remover a fotografia temporária:", cleanupError);
+          });
+        }
         if (previousPlantsValue === null) localStorage.removeItem(PLANTS_KEY);
         else localStorage.setItem(PLANTS_KEY, previousPlantsValue);
         if (previousTasksValue === null) localStorage.removeItem(TASKS_KEY);
@@ -223,13 +269,38 @@
         return;
       }
 
-      window.location.href = "dashboard.html";
+      try {
+        await saveUserCollections({ plants, tasks });
+      } catch (error) {
+        console.error("[Agro App] Não foi possível sincronizar a planta com o Firebase:", error);
+        if (uploadedPlantId) {
+          await deletePlantImage(uploadedPlantId).catch((cleanupError) => {
+            console.error("[Agro App] Não foi possível remover a fotografia temporária:", cleanupError);
+          });
+        }
+        if (previousPlantsValue === null) localStorage.removeItem(PLANTS_KEY);
+        else localStorage.setItem(PLANTS_KEY, previousPlantsValue);
+        if (previousTasksValue === null) localStorage.removeItem(TASKS_KEY);
+        else localStorage.setItem(TASKS_KEY, previousTasksValue);
+        showError("A planta não foi sincronizada com o Firebase. Verifica a ligação e as regras do Firestore e tenta novamente.");
+        return;
+      }
+
+      window.location.href = catalogParams.get("fromCatalog") === "1"
+        ? "plants.html"
+        : "dashboard.html";
     } catch (error) {
       console.error("Unable to add plant:", error);
+      if (uploadedPlantId) {
+        await deletePlantImage(uploadedPlantId).catch((cleanupError) => {
+          console.error("[Agro App] Não foi possível remover a fotografia temporária:", cleanupError);
+        });
+      }
       showError(error instanceof Error ? error.message : "Não foi possível adicionar a planta. Tenta novamente.");
     } finally {
       saveButton.disabled = false;
       saveButton.removeAttribute("aria-busy");
+      savingMessage.hidden = true;
     }
   });
 })();

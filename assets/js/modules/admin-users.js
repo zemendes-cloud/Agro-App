@@ -1,10 +1,11 @@
-(() => {
-const { initializeLocalAccounts, getSignedInAccount, listAccounts, createWorkerAccount } = window.LocalAuth;
+import {
+  getSignedInAccount,
+  initializeLocalAccounts,
+  listAccounts
+} from "./firebase-auth.js";
 
-const form = document.getElementById("workerForm");
 const message = document.getElementById("adminMessage");
 const accountList = document.getElementById("accountList");
-const submitButton = form.querySelector("button[type='submit']");
 
 function showMessage(text, isError = false) {
   message.textContent = text;
@@ -13,9 +14,9 @@ function showMessage(text, isError = false) {
   message.classList.toggle("auth-message-success", !isError);
 }
 
-function renderAccounts() {
+async function renderAccounts() {
   accountList.replaceChildren();
-  for (const account of listAccounts()) {
+  for (const account of await listAccounts()) {
     const item = document.createElement("li");
     const details = document.createElement("div");
     const name = document.createElement("strong");
@@ -38,38 +39,10 @@ async function initialize() {
     window.location.replace("login.html");
     return;
   }
-  renderAccounts();
+  await renderAccounts();
 }
 
 initialize().catch((error) => {
-  console.error("Unable to open account management:", error);
+  console.error("[Agro App] Não foi possível carregar as contas Firebase:", error);
   showMessage(error.message || "Não foi possível carregar as contas.", true);
 });
-
-form.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  message.hidden = true;
-  const name = document.getElementById("workerName").value.trim();
-  const email = document.getElementById("workerEmail").value.trim();
-  const password = document.getElementById("workerPassword").value;
-  const passwordConfirm = document.getElementById("workerPasswordConfirm").value;
-
-  if (password !== passwordConfirm) {
-    showMessage("As palavras-passe não coincidem.", true);
-    return;
-  }
-
-  submitButton.disabled = true;
-  try {
-    await createWorkerAccount({ name, email, password });
-    form.reset();
-    showMessage("Conta de trabalhador criada com sucesso.");
-    renderAccounts();
-  } catch (error) {
-    console.error("Unable to create worker account:", error);
-    showMessage(error.message || "Não foi possível criar a conta.", true);
-  } finally {
-    submitButton.disabled = false;
-  }
-});
-})();

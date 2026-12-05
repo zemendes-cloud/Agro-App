@@ -40,18 +40,16 @@
         <button class="create-btn login-btn" type="submit">Entrar</button>
       </form>
 
-      <aside class="demo-access" aria-labelledby="demoAccessTitle">
-        <h2 id="demoAccessTitle">Acessos de demonstração:</h2>
-        <p><span>Email</span><code>teste@teste.pt</code></p>
-        <p><span>Password</span><code>Teste-123</code></p>
-        <p class="demo-access-note">Esta conta permite entrar em qualquer dispositivo. Os dados da aplicação ficam guardados neste dispositivo.</p>
-      </aside>
+      <div class="auth-divider" aria-hidden="true"><span>ou</span></div>
+      <button class="google-signin-button" type="button" data-google-signin>
+        <img src="../assets/images/icons/google-g.svg" alt="" aria-hidden="true">
+        <span>Continuar com Google</span>
+      </button>
 
       <p class="auth-switch">Não tem conta? <a href="register.html">Criar conta</a></p>
       <a class="back-link" href="menu.html">Voltar ao menu</a>
     </section>
   </main>
-  <script src="../assets/js/modules/local-auth.js" defer></script>
-  <script src="../assets/js/auth-page.js" defer></script>
+  <script type="module" src="../assets/js/auth-page.js"></script>
 </body>
 </html>

@@ -41,6 +41,17 @@
   gap: 26px;
 }
 
+.catalog-prefill-note {
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid #d5e4ce;
+  border-radius: 13px;
+  background: #f0f6eb;
+  color: #385638;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
 .plant-photo-picker {
   position: relative;
   min-height: clamp(230px, 42vw, 380px);
@@ -190,6 +201,16 @@
   font-size: 0.92rem;
 }
 
+.add-plant-saving {
+  margin-top: -12px;
+  color: #526844;
+  font-size: 0.92rem;
+}
+
+.add-plant-saving[hidden] {
+  display: none;
+}
+
 .add-plant-save {
   min-height: 70px;
   margin: 4px 8px 0;
@@ -229,6 +250,8 @@
 
   .plant-photo-picker,
   .plant-care-options,
+  .catalog-prefill-note,
+  .add-plant-saving,
   .add-plant-error,
   .add-plant-save {
     grid-column: 1 / -1;

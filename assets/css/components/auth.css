@@ -34,6 +34,60 @@
   text-align: center;
 }
 
+.auth-divider {
+  margin: 20px 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #788078;
+  font-size: 0.78rem;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  height: 1px;
+  flex: 1;
+  background: rgba(36, 49, 39, 0.14);
+  content: "";
+}
+
+.google-signin-button {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 1px solid #d5d9d5;
+  border-radius: 12px;
+  background: #fff;
+  color: #303832;
+  font: 600 0.92rem 'Plus Jakarta Sans', sans-serif;
+  cursor: pointer;
+  transition: background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.google-signin-button img {
+  width: 20px;
+  height: 20px;
+}
+
+.google-signin-button:hover {
+  background: #f8faf8;
+  box-shadow: 0 2px 8px rgba(32, 42, 35, 0.1);
+}
+
+.google-signin-button:focus-visible {
+  outline: 3px solid rgba(71, 107, 87, 0.22);
+  outline-offset: 3px;
+}
+
+.google-signin-button:disabled {
+  cursor: wait;
+  opacity: 0.68;
+}
+
 .auth-switch a {
   color: rgba(38, 72, 54, 0.9);
   font-weight: 700;

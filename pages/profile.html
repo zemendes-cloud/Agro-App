@@ -105,7 +105,7 @@
       <button class="dialog-close" type="button" data-close-dialog aria-label="Fechar">×</button>
       <p class="garden-eyebrow">A tua conta</p>
       <h2 id="settingsDialogHeading">Configurações</h2>
-      <p class="profile-dialog-copy">Os teus dados e plantas ficam guardados neste dispositivo. A sincronização entre dispositivos ficará disponível quando a base de dados for configurada.</p>
+      <p class="profile-dialog-copy">Os teus dados e plantas sincronizam com o Firebase e ficam disponíveis nos dispositivos onde inicias sessão. Os dados já sincronizados também podem ser consultados offline neste dispositivo.</p>
       <button class="create-btn" type="button" data-close-dialog>Fechar</button>
     </div>
   </dialog>
@@ -115,7 +115,7 @@
       <button class="dialog-close" type="button" data-close-dialog aria-label="Fechar">×</button>
       <p class="garden-eyebrow">Ajuda</p>
       <h2 id="helpDialogHeading">Como podemos ajudar?</h2>
-      <p class="profile-dialog-copy">Adiciona as tuas plantas no separador “Adicionar” e acompanha os cuidados no Calendário. As plantas são guardadas localmente neste dispositivo.</p>
+      <p class="profile-dialog-copy">Adiciona as tuas plantas no separador “Adicionar” e acompanha os cuidados no Calendário. As alterações são sincronizadas com a tua conta Firebase.</p>
       <button class="create-btn" type="button" data-close-dialog>Fechar</button>
     </div>
   </dialog>
@@ -130,6 +130,6 @@
     <a class="garden-nav-item is-active" href="profile.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21a8 8 0 0 1 16 0m-16 0h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Perfil</span></a>
   </nav>
 
-  <script src="../assets/js/modules/profile.js"></script>
+  <script type="module" src="../assets/js/modules/profile.js"></script>
 </body>
 </html>

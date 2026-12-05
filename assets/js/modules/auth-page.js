@@ -1,5 +1,5 @@
 (() => {
-const { createUserAccount, initializeLocalAccounts, signIn } = window.LocalAuth;
+const { createUserAccount, initializeLocalAccounts, signIn } = window.FirebaseAuth;
 
 const message = document.getElementById("authMessage");
 const loginForm = document.getElementById("loginForm");

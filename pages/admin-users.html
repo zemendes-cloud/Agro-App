@@ -29,37 +29,23 @@
     <header class="admin-users-heading">
       <p class="garden-eyebrow">Área de administrador</p>
       <h1>Contas de trabalhadores</h1>
-      <p>Cria acessos para os trabalhadores entrarem na aplicação.</p>
+      <p>Consulta as contas registadas na Agro App.</p>
     </header>
 
-    <section class="admin-users-card" aria-labelledby="createWorkerHeading">
-      <h2 id="createWorkerHeading">Criar conta</h2>
+    <section class="admin-users-card" aria-labelledby="accountSetupHeading">
+      <h2 id="accountSetupHeading">Criar uma conta</h2>
+      <p>Por segurança, cada pessoa cria a sua conta na página <a href="register.html">Criar conta</a>. A app nunca guarda nem define palavras-passe de outras pessoas.</p>
+      <p>As contas novas recebem o papel de trabalhador. A atribuição do papel de administrador deve ser feita por um administrador autorizado no Firebase Console.</p>
       <p id="adminMessage" class="auth-message" role="status" aria-live="polite" hidden></p>
-      <form id="workerForm" class="worker-form">
-        <label for="workerName">Nome completo</label>
-        <input id="workerName" name="name" type="text" maxlength="80" autocomplete="name" required>
-
-        <label for="workerEmail">E-mail</label>
-        <input id="workerEmail" name="email" type="email" maxlength="254" autocomplete="email" required>
-
-        <label for="workerPassword">Palavra-passe inicial</label>
-        <input id="workerPassword" name="password" type="password" minlength="8" autocomplete="new-password" required>
-
-        <label for="workerPasswordConfirm">Confirmar palavra-passe</label>
-        <input id="workerPasswordConfirm" name="passwordConfirm" type="password" minlength="8" autocomplete="new-password" required>
-
-        <button class="create-btn" type="submit">Criar acesso</button>
-      </form>
     </section>
 
     <section class="admin-users-card account-list-card" aria-labelledby="accountsHeading">
       <h2 id="accountsHeading">Contas registadas</h2>
       <ul id="accountList" class="account-list" aria-live="polite"></ul>
     </section>
-    <p class="local-storage-warning">As contas ficam guardadas apenas neste navegador. Não são sincronizadas com outros dispositivos nem protegidas por um servidor.</p>
+    <p class="local-storage-warning">As contas e os dados da aplicação são sincronizados pelo Firebase.</p>
   </main>
 
-  <script defer src="../assets/js/modules/local-auth.js"></script>
-  <script defer src="../assets/js/modules/admin-users.js"></script>
+  <script type="module" src="../assets/js/modules/admin-users.js"></script>
 </body>
 </html>

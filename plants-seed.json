@@ -5,108 +5,58 @@
     "species": "Rosa sp.",
     "location": "Quintal",
     "category": "exterior",
-    "wateringFrequency": "weekly",
     "care": ["podar", "adubar"],
-    "notes": "Confirmar variedades e cores"
-  },
-  {
-    "id": "plant-002",
-    "name": "Jarros",
-    "species": "Zantedeschia aethiopica",
-    "location": "Quintal",
-    "category": "exterior",
-    "wateringFrequency": "twice-weekly",
-    "care": [],
-    "notes": "Gostam de solo húmido"
-  },
-  {
-    "id": "plant-003",
-    "name": "Sardinheiras",
-    "species": "Pelargonium zonale",
-    "location": "Quintal",
-    "category": "exterior",
-    "wateringFrequency": "twice-weekly",
-    "care": ["podar", "flores secas"],
-    "notes": "Confirmar com a avó"
-  },
-  {
-    "id": "plant-004",
-    "name": "Gerânios",
-    "species": "Pelargonium sp.",
-    "location": "Quintal",
-    "category": "exterior",
-    "wateringFrequency": "twice-weekly",
-    "care": ["podar", "flores secas"],
-    "notes": "Mesmo género das sardinheiras, confirmar se são plantas distintas"
-  },
-  {
-    "id": "plant-005",
-    "name": "Malmequeres",
-    "species": "a confirmar",
-    "location": "Quintal",
-    "category": "exterior",
-    "wateringFrequency": "weekly",
-    "care": [],
-    "notes": "Confirmar espécie (ex.: Bellis perennis)"
-  },
-  {
-    "id": "plant-006",
-    "name": "Gardénia",
-    "species": "Gardenia jasminoides",
-    "location": "Quintal",
-    "category": "exterior",
-    "wateringFrequency": "weekly",
-    "care": ["adubar"],
-    "notes": "Gosta de solo ácido"
-  },
-  {
-    "id": "plant-007",
-    "name": "Orquídeas",
-    "species": "Orchidaceae (a confirmar)",
-    "location": "a confirmar",
-    "category": "interior",
-    "wateringFrequency": "weekly",
-    "care": [],
-    "notes": "Ver se estão dentro de casa ou no quintal"
-  },
-  {
-    "id": "plant-008",
-    "name": "Hibisco",
-    "species": "Hibiscus rosa-sinensis",
-    "location": "Quintal",
-    "category": "exterior",
-    "wateringFrequency": "twice-weekly",
-    "care": ["podar", "adubar"],
-    "notes": ""
-  },
-  {
-    "id": "plant-009",
-    "name": "Rosas de Santa Teresinha",
-    "species": "a confirmar",
-    "location": "Quintal",
-    "category": "exterior",
-    "wateringFrequency": "weekly",
-    "care": [],
-    "notes": "Nome popular, confirmar a espécie"
-  },
-  {
-    "id": "plant-010",
-    "name": "Arbustos",
-    "species": "a confirmar",
-    "location": "Quintal",
-    "category": "exterior",
-    "wateringFrequency": "weekly",
-    "care": ["podar"],
-    "notes": "Genérico: pedir à avó os nomes de cada arbusto"
-  },
-  {
-    "id": "plant-011",
-    "name": "Bordões de São José",
-    "species": "a confirmar",
-    "location": "Quintal",
-    "category": "exterior",
-    "wateringFrequency": "weekly",
-    "care": [],
-    "notes": "Nome popular, confirmar a espécie"
+    "summary": "Arbustos floridos do género Rosa, cultivados pelas suas flores e pela diversidade de formas e cores.",
+    "image": "../assets/images/plants/roseiras/Roseiras_1.png",
+    "gallery": [
+      "../assets/images/plants/roseiras/Roseiras_2.jpg",
+      "../assets/images/plants/roseiras/Roseiras_3.jpg",
+      "../assets/images/plants/roseiras/Roseiras_4.jpg",
+      "../assets/images/plants/roseiras/Roseiras_5.jpg",
+      "../assets/images/plants/roseiras/Roseiras_6.jpg",
+      "../assets/images/plants/roseiras/Roseiras_7.jpg",
+      "../assets/images/plants/roseiras/Roseiras_8.jpg"
+    ],
+    "photoCaptions": [
+      "Flores rosa-claro a rosa-pálido, duplas e agrupadas em cachos. A cultivar poderá ser Rosa ‘Bonica 82’ ou Rosa ‘Sangerhäuser Jubiläumsrose’; confiança média, identificação não confirmada.",
+      "Flores rosa-intenso a rosa-coral, semiduplas a duplas e agrupadas em cachos. Poderá pertencer ao grupo Floribunda e lembrar ‘Pomponella’ ou híbridos de Rosa chinensis, mas a cultivar não está identificada. Confiança baixa a média.",
+      "Arbusto com flores rosa-magenta a púrpura-rosado, aparentemente muito cheias. Pode lembrar a antiga Rosa ‘Charles de Mills’ (grupo Gallica), mas a distância da fotografia não permite confirmar a forma da flor nem a cultivar.",
+      "Flor grande carmesim, muito cheia, com botões alongados. Pode lembrar híbridos de chá como ‘Ingrid Bergman’ ou ‘Mr. Lincoln’; hipótese de confiança média, ainda não confirmada.",
+      "Arbusto com floração abundante em tons de laranja e damasco. Poderá lembrar Rosa ‘Louis de Funès’, ‘Westerland’ ou ‘Tequila’; identificação provável, com confiança média, não confirmada.",
+      "Vista geral de um caminho ladeado por roseiras vermelhas e rosas. A distância não permite identificar cultivares; podem ser roseiras arbustivas paisagísticas.",
+      "Arco coberto por roseiras trepadeiras, com flores em tons de rosa e vermelho. O hábito pode corresponder a tipos Rambler ou Climber; ‘Eden’ e ‘Jasmina’ são apenas hipóteses, sem confirmação.",
+      "Cachos de flores rosa-lilás/lavanda, semidobras e abertas, com estames amarelos visíveis. ‘Lavender Dream’ é uma hipótese sugerida com confiança alta na análise visual, mas a cultivar não está confirmada."
+    ],
+    "careGuide": [
+      {
+        "title": "Luz e localização",
+        "text": "Procura um local com pelo menos quatro horas de sol por dia. Algumas variedades toleram sombra ligeira; evita locais muito ventosos."
+      },
+      {
+        "title": "Rega",
+        "text": "As roseiras recém-plantadas precisam de rega regular até se estabelecerem. Depois, rega profundamente as que estão no solo durante períodos secos. As roseiras em vaso podem precisar de regas mais frequentes, sobretudo com calor. Rega junto à base da planta."
+      },
+      {
+        "title": "Solo e adubação",
+        "text": "Prefere solo rico, húmido e bem drenado. No solo, aplica composto e aduba duas vezes por ano. Em vaso, aduba de duas em duas semanas durante a primavera e o verão; quando surgirem botões, escolhe um adubo rico em potássio."
+      },
+      {
+        "title": "Poda",
+        "text": "Remove ramos mortos, doentes ou danificados, ajuda a abrir o centro da planta e retira regularmente as flores murchas. O documento consultado não especifica a época de poda."
+      },
+      {
+        "title": "Pragas e doenças",
+        "text": "Vigia a presença de afídeos (pulgões), mancha-negra, oídio, secura dos ramos, mosca-serra das folhas e flores que não chegam a abrir (flower balling)."
+      },
+      {
+        "title": "Floração",
+        "text": "A floração ocorre geralmente no verão. As variedades remontantes podem continuar a florir até ao outono."
+      },
+      {
+        "title": "Segurança",
+        "text": "O documento indica que as roseiras não são tóxicas para cães, gatos e cavalos. Ainda assim, os espinhos podem causar ferimentos em pessoas e animais."
+      }
+    ],
+    "history": "As roseiras silvestres e as variedades antigas deram origem a uma grande diversidade de cultivares. Em 1867, a variedade ‘La France’ assinalou o aparecimento das híbridas de chá. Mais tarde desenvolveram-se, entre outros grupos, as floribundas e as rosas inglesas."
   }
 ]

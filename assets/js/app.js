@@ -2,6 +2,10 @@
 import { initInstallPrompt } from './modules/UI.js';
 import { openDB } from './db.js';
 
+import('./modules/firebase-config.js').catch((error) => {
+  console.error('[Agro App] Falha ao inicializar o Firebase:', error);
+});
+
 // O sw.js está na raiz da app, por isso o caminho é relativo a este módulo.
 const SW_URL = new URL('../../sw.js', import.meta.url);
 
