@@ -58,5 +58,561 @@
       }
     ],
     "history": "As roseiras silvestres e as variedades antigas deram origem a uma grande diversidade de cultivares. Em 1867, a variedade ‘La France’ assinalou o aparecimento das híbridas de chá. Mais tarde desenvolveram-se, entre outros grupos, as floribundas e as rosas inglesas."
+  },
+  {
+    "id": "plant-002",
+    "name": "Jarros",
+    "species": "Zantedeschia aethiopica e híbridos (Callas)",
+    "location": "a confirmar",
+    "category": "exterior",
+    "summary": "Jarros brancos e híbridos ornamentais, conhecidos pelas espatas vistosas em várias cores.",
+    "care": ["luz", "rega", "solo", "adubação", "poda", "pragas", "floração", "toxicidade"],
+    "watering": "Manter o solo húmido com rega regular e abundante durante o crescimento e a floração; reduzir gradualmente durante o repouso.",
+    "image": "../assets/images/plants/jarros/Jarros_1.jpeg",
+    "gallery": [
+      "../assets/images/plants/jarros/Jarros_2.jpeg",
+      "../assets/images/plants/jarros/Jarros_3.jpeg",
+      "../assets/images/plants/jarros/Jarros_4.jpeg",
+      "../assets/images/plants/jarros/Jarros_5.jpeg",
+      "../assets/images/plants/jarros/Jarros_6.jpeg",
+      "../assets/images/plants/jarros/Jarros_7.jpeg",
+      "../assets/images/plants/jarros/Jarros_8.jpeg"
+    ],
+    "photoCaptions": [
+      "Jarros brancos com espatas abertas e espádices amarelos.",
+      "Jarro-branco com gotas de água e folhagem verde.",
+      "Híbridos de jarro com espatas amarelas.",
+      "Grupo de jarros brancos entre folhas verdes.",
+      "Híbridos de jarro com espatas rosa-intenso.",
+      "Jarro híbrido com espatas em tons de pêssego.",
+      "Pormenor de uma espata branca e do espádice amarelo.",
+      "Grupo de jarros brancos com folhas mosqueadas."
+    ],
+    "careGuide": [
+      {
+        "title": "Luz e localização",
+        "text": "Preferem sol direto suave, de manhã ou ao fim da tarde, ou meia-sombra luminosa. Em verões muito quentes, a sombra parcial ajuda a evitar queimaduras nas folhas. Evita locais muito expostos a ventos fortes, que podem partir as hastes."
+      },
+      {
+        "title": "Rega",
+        "text": "Durante o crescimento e a floração, rega regular e abundantemente para manter o solo húmido. Em vaso, rega quando a camada superficial secar e garante boa drenagem, sobretudo nos jarros coloridos. Quando as folhas amarelecerem no verão/outono, reduz gradualmente a rega."
+      },
+      {
+        "title": "Solo e adubação",
+        "text": "Preferem solo fértil, húmido e rico em matéria orgânica. Os jarros brancos toleram terra mais pesada; os coloridos precisam de boa drenagem. No início da primavera, incorpora composto orgânico ou estrume bem curtido. Em vaso, aduba de duas em duas semanas da primavera ao verão; durante a formação dos botões, usa um adubo rico em potássio."
+      },
+      {
+        "title": "Poda",
+        "text": "Não precisam de poda de formação. Corta pela base as flores murchas e as folhas secas ou amareladas. No final do verão, durante a dormência, corta a folhagem seca rente ao solo."
+      },
+      {
+        "title": "Pragas e doenças",
+        "text": "Vigia lesmas, caracóis, afídeos, tripes, ácaros, podridão mole bacteriana nos rizomas e manchas foliares."
+      },
+      {
+        "title": "Floração",
+        "text": "Florescem do final do inverno ao início do verão, com pico entre março e maio. A espata vistosa envolve um espádice amarelo."
+      },
+      {
+        "title": "Segurança",
+        "text": "Tóxicos para cães, gatos, cavalos e pessoas. Os cristais de oxalato de cálcio podem irritar a boca e o sistema digestivo; usa luvas durante a poda."
+      }
+    ],
+    "history": "Apesar do epíteto aethiopica, o jarro-branco é nativo da África do Sul e do Lesoto. Chegou à Europa no século XVII e o género homenageia o botânico italiano Giovanni Zantedeschi. A espécie Zantedeschia aethiopica é conhecida pelas folhas em forma de seta e pela espata branca. Desde o final do século XIX, cruzamentos com Z. rehmannii, Z. elliottiana e Z. albomaculata deram origem a híbridos compactos em tons de amarelo, laranja, rosa, roxo e quase preto."
+  },
+  {
+    "id": "plant-003",
+    "name": "Sardinheiras",
+    "species": "Pelargonium zonale e Pelargonium peltatum (sardinheiras-pendentes)",
+    "location": "a confirmar",
+    "category": "exterior",
+    "summary": "Sardinheiras zonais e pendentes, muito usadas em varandas, floreiras e cestos suspensos.",
+    "care": ["luz", "rega", "solo", "adubação", "poda", "pragas", "floração", "toxicidade"],
+    "watering": "Rega moderada; deixa secar os primeiros 2 a 3 cm do substrato entre regas. Reduz bastante no inverno.",
+    "image": "../assets/images/plants/sardinheiras/sardinheira_1.jpeg",
+    "gallery": [],
+    "photoCaptions": ["Sardinheira em flor."],
+    "careGuide": [
+      {
+        "title": "Luz e localização",
+        "text": "Precisam de sol pleno, pelo menos 4 a 6 horas de sol direto por dia, para uma floração abundante. Toleram calor intenso, mas agradecem sombra ligeira nas horas mais quentes durante verões extremos. Protege-as de geadas fortes e ventos muito frios no inverno."
+      },
+      {
+        "title": "Rega",
+        "text": "Deixa secar os primeiros 2 a 3 cm do substrato entre regas. Em vasos e floreiras, podem precisar de água 2 a 3 vezes por semana no verão; reduz bastante no inverno. Rega diretamente a terra e evita molhar folhas e flores para prevenir fungos."
+      },
+      {
+        "title": "Solo e adubação",
+        "text": "Usa substrato leve, fértil e bem drenado, por exemplo mistura universal com perlite ou areia. Na primavera, incorpora composto orgânico no solo e evita terras argilosas que acumulem água. Em vaso, aduba de 15 em 15 dias da primavera ao outono com fertilizante rico em potássio."
+      },
+      {
+        "title": "Poda",
+        "text": "No final do inverno ou início da primavera, encurta os caules cerca de um terço para estimular novos rebentos. Retira regularmente as flores murchas pelo pedúnculo e as folhas amareladas para prolongar a floração."
+      },
+      {
+        "title": "Pragas e doenças",
+        "text": "Vigia a borboleta-do-gerânio (Cacyreus marshalli), cujas lagartas perfuram os caules, além de afídeos, mosca-branca, ferrugem e podridão cinzenta (Botrytis)."
+      },
+      {
+        "title": "Floração",
+        "text": "Florescem da primavera ao outono. Em zonas costeiras amenas de Portugal, podem florir quase todo o ano."
+      },
+      {
+        "title": "Segurança",
+        "text": "Tóxicas para cães, gatos e cavalos. Contêm geraniol e linalol, que podem causar vómitos, letargia ou dermatite se ingeridos."
+      }
+    ],
+    "history": "As sardinheiras pertencem ao género Pelargonium e são originárias do sul de África, em particular da região do Cabo. Foram levadas para a Europa no século XVII, primeiro para jardins botânicos como o de Leiden, nos Países Baixos. Em Portugal, o nome popular associa-se às festas de junho e às varandas floridas. Os cruzamentos deram origem às sardinheiras zonais, de porte ereto e folhas com uma marca circular escura, e às pendentes, como P. peltatum, adequadas a varandas e cestos suspensos."
+  },
+  {
+    "id": "plant-004",
+    "name": "Gerânios",
+    "species": "Geranium spp. (vivazes/perenes) e Pelargonium grandiflorum",
+    "location": "a confirmar",
+    "category": "exterior",
+    "summary": "Inclui gerânios vivazes do género Geranium e gerânios-reais do género Pelargonium.",
+    "care": ["luz", "rega", "solo", "adubação", "poda", "pragas", "floração", "toxicidade"],
+    "watering": "Regar regularmente na primavera e no verão sem encharcar; reduzir a rega no outono e no inverno.",
+    "image": "../assets/images/plants/geranios/geranios_1.jpeg",
+    "gallery": [
+      "../assets/images/plants/geranios/geranios_2.jpeg",
+      "../assets/images/plants/geranios/geranios_3.jpeg",
+      "../assets/images/plants/geranios/geranios_4.jpeg",
+      "../assets/images/plants/geranios/geranios_5.jpeg",
+      "../assets/images/plants/geranios/geranios_6.jpeg",
+      "../assets/images/plants/geranios/geranios_7.jpeg",
+      "../assets/images/plants/geranios/geranios_8.jpeg",
+      "../assets/images/plants/geranios/geranios_9.jpeg"
+    ],
+    "photoCaptions": [
+      "Flores de Pelargonium em tons de rosa e vermelho.",
+      "Flores violetas de um gerânio vivaz.",
+      "Flores rosa e brancas de Pelargonium.",
+      "Gerânios vivazes de flor violeta entre folhagem recortada.",
+      "Inflorescência vermelha de sardinheira.",
+      "Sardinheiras de flores rosa numa floreira.",
+      "Gerânios e sardinheiras a florir numa varanda.",
+      "Sardinheira vermelha cultivada em vaso junto à janela.",
+      "Sardinheiras de várias cores num vaso decorativo."
+    ],
+    "careGuide": [
+      {
+        "title": "Luz e localização",
+        "text": "Preferem sol pleno a meia-sombra luminosa. Os gerânios vivazes toleram melhor a sombra parcial do que as sardinheiras. Para os gerânios-reais (Pelargonium grandiflorum), escolhe muita luz natural, mas evita o sol abrasador do meio-dia."
+      },
+      {
+        "title": "Rega",
+        "text": "Na primavera e no verão, mantém o solo ligeiramente húmido sem o encharcar. Os gerânios perenes já estabelecidos no jardim toleram períodos curtos de seca. Reduz a rega no outono e no inverno."
+      },
+      {
+        "title": "Solo e adubação",
+        "text": "Preferem solo fértil, rico em húmus e bem drenado; adaptam-se à maioria dos solos de jardim se não ficarem encharcados. No início da primavera, aplica composto ou húmus como cobertura. Em vaso, aduba de 2 em 2 ou de 3 em 3 semanas durante o crescimento, com fertilizante equilibrado ou rico em potássio."
+      },
+      {
+        "title": "Poda",
+        "text": "Nos gerânios perenes (Geranium), corta a folhagem velha rente ao solo depois da primeira grande floração de verão para estimular nova folhagem e flores. Retira semanalmente as flores secas e limpa as hastes danificadas no final do inverno."
+      },
+      {
+        "title": "Pragas e doenças",
+        "text": "Vigia afídeos, gorgulho-da-vinha (larvas nas raízes), lesmas, oídio e manchas foliares fúngicas."
+      },
+      {
+        "title": "Floração",
+        "text": "A floração ocorre do final da primavera ao verão. Muitas variedades vivazes voltam a florir no início do outono."
+      },
+      {
+        "title": "Segurança",
+        "text": "Os gerânios verdadeiros (Geranium) são geralmente considerados não tóxicos para cães e gatos. Os gerânios-reais (Pelargonium) são tóxicos se ingeridos."
+      }
+    ],
+    "history": "Os verdadeiros gerânios, também chamados bicos-de-grou pelo formato do fruto, são nativos de regiões temperadas da Europa, Ásia e América do Norte; Geranium robertianum é uma espécie autóctone em Portugal. No século XVIII, Lineu classificava no mesmo género as espécies europeias e as sul-africanas. Em 1789, Charles L'Héritier separou as espécies sul-africanas assimétricas no género Pelargonium. Nos séculos XIX e XX, viveiristas britânicos e alemães selecionaram híbridos vivazes, como 'Rozanne', valorizados pela rusticidade e capacidade de cobrir o solo."
+  },
+  {
+    "id": "plant-005",
+    "name": "Malmequeres",
+    "species": "Calendula officinalis, Argyranthemum frutescens e Bellis perennis",
+    "location": "a confirmar",
+    "category": "exterior",
+    "summary": "Nome comum que pode designar calêndulas, malmequeres-arbustivos e margaridas (Bellis perennis).",
+    "care": ["luz", "rega", "solo", "adubação", "poda", "pragas", "floração", "toxicidade"],
+    "watering": "Manter o solo ligeiramente húmido e deixar secar a superfície entre regas.",
+    "image": "../assets/images/plants/malmequeres/malmequer_1.jpeg",
+    "gallery": [
+      "../assets/images/plants/malmequeres/malmequer_2.jpeg",
+      "../assets/images/plants/malmequeres/malmequer_3.jpeg",
+      "../assets/images/plants/malmequeres/malmequer_4.jpeg",
+      "../assets/images/plants/malmequeres/malmequer_5.jpeg",
+      "../assets/images/plants/malmequeres/malmequer_6.jpeg"
+    ],
+    "photoCaptions": [
+      "Flor alaranjada de calêndula vista de perto.",
+      "Flores amarelas de calêndula com gotas de água.",
+      "Malmequeres brancos com centros amarelos.",
+      "Malmequeres de pétalas rosa-claro num canteiro.",
+      "Pequenas flores branco-amareladas em grupo.",
+      "Flor amarela em destaque entre folhas verdes."
+    ],
+    "careGuide": [
+      {
+        "title": "Luz e localização",
+        "text": "Preferem sol pleno, pelo menos 5 a 6 horas de sol direto por dia, para crescerem compactos e florirem continuamente. Toleram meia-sombra ligeira, embora produzam menos flores."
+      },
+      {
+        "title": "Rega",
+        "text": "Rega moderada e regular: mantém o solo ligeiramente húmido e deixa secar a superfície entre regas. Em vaso, podem precisar de água 2 a 3 vezes por semana no verão. Evita molhar excessivamente as folhas ao fim do dia."
+      },
+      {
+        "title": "Solo e adubação",
+        "text": "Adaptam-se a solos comuns de jardim, desde que tenham boa drenagem. Incorpora composto leve no início da primavera. Em vaso, usa substrato universal bem drenado e aduba mensalmente com fertilizante líquido para plantas de flor, rico em potássio."
+      },
+      {
+        "title": "Poda",
+        "text": "Retira regularmente as flores murchas para evitar a formação precoce de sementes e prolongar a floração. Nos malmequeres arbustivos (Argyranthemum), faz uma poda ligeira de limpeza no final do verão ou no início da primavera."
+      },
+      {
+        "title": "Pragas e doenças",
+        "text": "Vigia afídeos, incluindo os pretos nos caules jovens, mosca-branca, lesmas, oídio e ferrugem."
+      },
+      {
+        "title": "Floração",
+        "text": "Florescem na primavera e no verão. Em Portugal, a calêndula também pode florir no outono e durante invernos amenos."
+      },
+      {
+        "title": "Segurança",
+        "text": "Calendula officinalis e Bellis perennis não são tóxicas para cães e gatos; a calêndula também é usada em preparações medicinais e culinárias. Argyranthemum pode causar irritação gastrointestinal ligeira se ingerido em quantidade."
+      }
+    ],
+    "history": "O nome malmequer reúne várias espécies da família Asteraceae. Calendula officinalis é nativa da bacia mediterrânica; Argyranthemum frutescens é originária das Canárias e da Madeira e foi introduzida nos jardins europeus no século XVII. Desde a Antiguidade, pétalas de calêndula foram usadas em pomadas, infusões e como corante natural, conhecido como 'açafrão-dos-pobres'. O melhoramento ornamental criou variedades anãs, flores dobradas e cores do branco e amarelo-limão ao laranja intenso e rosa."
+  },
+  {
+    "id": "plant-006",
+    "name": "Gardénia",
+    "species": "Gardenia jasminoides",
+    "location": "a confirmar",
+    "category": "exterior",
+    "summary": "Arbusto de folhas persistentes e flores brancas cerosas, muito perfumadas.",
+    "care": ["luz", "rega", "solo", "adubação", "poda", "pragas", "floração", "toxicidade"],
+    "watering": "Manter o substrato húmido, sem encharcar nem deixar secar completamente; prefere água sem calcário.",
+    "image": "../assets/images/plants/gardenia/gardenia_1.jpeg",
+    "gallery": [
+      "../assets/images/plants/gardenia/gardenia_2.jpeg",
+      "../assets/images/plants/gardenia/gardenia_3.jpeg",
+      "../assets/images/plants/gardenia/gardenia_4.jpeg"
+    ],
+    "photoCaptions": [
+      "Arbusto de gardénia com várias flores brancas abertas.",
+      "Pormenor de uma gardénia branca em plena floração.",
+      "Flor branca de gardénia com gotas de água.",
+      "Flor de gardénia branca com estames amarelos."
+    ],
+    "careGuide": [
+      {
+        "title": "Luz e localização",
+        "text": "Precisa de muita luz natural indireta ou sol suave da manhã. Evita sol direto forte nas horas de maior calor, que pode queimar as folhas, e protege-a de correntes de ar frio."
+      },
+      {
+        "title": "Rega",
+        "text": "Mantém o substrato sempre húmido, mas nunca encharcado nem completamente seco. Prefere água da chuva ou água filtrada e sem calcário, pois a água dura pode causar clorose e amarelecimento das folhas. Aprecia humidade ambiental elevada; humedece o ar à volta sem molhar diretamente as flores."
+      },
+      {
+        "title": "Solo e adubação",
+        "text": "Precisa de solo ácido, com pH entre 4,5 e 6, rico em húmus e bem drenado. Usa substrato para plantas acidófilas, como azáleas e camélias. Aduba de duas em duas semanas da primavera ao final do verão com fertilizante para acidófilas e quelatos de ferro."
+      },
+      {
+        "title": "Poda",
+        "text": "Poda ligeiramente logo após a floração de verão para manter o arbusto compacto. Retira flores murchas e ramos secos ou cruzados no interior da copa."
+      },
+      {
+        "title": "Pragas e doenças",
+        "text": "Vigia cochonilha-algodonosa, afídeos, mosca-branca, ácaros (aranhiço-vermelho em ar seco), clorose férrica e queda de botões causada por mudanças bruscas de temperatura."
+      },
+      {
+        "title": "Floração",
+        "text": "Floresce no final da primavera e no verão. As flores brancas e cerosas são muito perfumadas e amarelecem à medida que envelhecem."
+      },
+      {
+        "title": "Segurança",
+        "text": "Ligeiramente tóxica para cães, gatos e cavalos. Geniposídeo e gardenosídeo podem provocar vómitos, diarreia ou irritação ligeira da pele."
+      }
+    ],
+    "history": "Gardenia jasminoides é nativa de florestas subtropicais do sul da China, Japão e Vietname e é cultivada na Ásia Oriental há mais de mil anos, pelo aroma e pelos frutos usados para tingir tecidos. Chegou à Europa em meados do século XVIII. Em 1761, Carl Lineu deu o nome ao género em homenagem a Alexander Garden, médico e naturalista escocês. As cultivares modernas incluem formas de flor dupla, como 'Veitchii' e 'August Beauty', variedades compactas como 'Radicans' e tipos mais tolerantes ao frio, como 'Kleim's Hardy'."
+  },
+  {
+    "id": "plant-007",
+    "name": "Orquídeas",
+    "species": "Phalaenopsis spp. e outros géneros ornamentais (Cymbidium, Dendrobium e Cattleya)",
+    "location": "a confirmar",
+    "category": "interior",
+    "summary": "Grupo diverso de orquídeas ornamentais; as Phalaenopsis são comuns no cultivo doméstico.",
+    "care": ["luz", "rega", "substrato", "adubação", "poda", "pragas", "floração", "toxicidade"],
+    "watering": "Regar quando as raízes estiverem prateadas e o substrato quase seco; deixar escorrer totalmente o excesso.",
+    "image": "../assets/images/plants/orquideas/orquidea_1.jpeg",
+    "gallery": [
+      "../assets/images/plants/orquideas/orquidea_2.jpeg",
+      "../assets/images/plants/orquideas/orquidea_3.jpeg",
+      "../assets/images/plants/orquideas/orquidea_4.jpeg"
+    ],
+    "photoCaptions": [
+      "Orquídea Phalaenopsis com flores fúcsia e botões.",
+      "Phalaenopsis de flores rosa-claro com veios marcados.",
+      "Orquídea branca com manchas roxas.",
+      "Orquídea de flores em tons de pêssego e rosa."
+    ],
+    "careGuide": [
+      {
+        "title": "Luz e localização",
+        "text": "Precisam de luz natural abundante, mas filtrada, por exemplo junto a uma janela virada a este ou protegida por uma cortina fina. Evita sol direto intenso, que pode queimar as folhas. Folhas verde-escuras podem indicar falta de luz; folhas amareladas ou avermelhadas podem indicar excesso."
+      },
+      {
+        "title": "Rega",
+        "text": "Rega quando as raízes estiverem prateadas ou acinzentadas e o substrato quase seco: em geral, cerca de uma vez por semana no verão e a cada 10 a 14 dias no inverno. Podes mergulhar o vaso em água à temperatura ambiente durante 10 a 15 minutos e depois escorrer completamente. Não deixes água no prato nem no centro das folhas, pois pode causar podridão."
+      },
+      {
+        "title": "Substrato e adubação",
+        "text": "As orquídeas epífitas não devem ser plantadas em terra comum. Usa substrato muito arejado, à base de casca de pinheiro tratada, carvão vegetal e esfagno, num vaso transparente. Aduba de 2 em 2 ou de 3 em 3 semanas na primavera e no verão com fertilizante próprio muito diluído, cerca de metade da dose recomendada."
+      },
+      {
+        "title": "Poda",
+        "text": "Quando as flores caírem nas Phalaenopsis, corta a haste acima do segundo ou terceiro nó para tentar estimular uma ramificação, ou pela base se a haste secar. Corta raízes podres ou secas apenas durante o transplante, geralmente de dois em dois anos."
+      },
+      {
+        "title": "Pragas e doenças",
+        "text": "Vigia cochonilha-algodonosa, cochonilha-de-carapaça, ácaros, tripes, lesmas, podridão radicular causada por excesso de rega e manchas bacterianas."
+      },
+      {
+        "title": "Floração",
+        "text": "A época varia conforme o género. As Phalaenopsis florescem sobretudo do inverno à primavera e as flores podem durar de 2 a 4 meses."
+      },
+      {
+        "title": "Segurança",
+        "text": "Géneros ornamentais comuns como Phalaenopsis, Cymbidium e Cattleya não são tóxicos para cães e gatos."
+      }
+    ],
+    "history": "Orchidaceae é uma das maiores famílias de plantas, com mais de 28 000 espécies selvagens e mais de 100 000 híbridos registados. As orquídeas terrestres existem em quase todo o mundo, incluindo em Portugal, enquanto muitas variedades ornamentais de interior são epífitas de florestas tropicais do Sudeste Asiático e da América do Sul. No século XIX, a procura europeia por exemplares exóticos ficou conhecida como 'orquideomania'. A germinação simbiótica e a cultura in vitro, desenvolvidas no século XX, permitiram produzir híbridos resistentes e acessíveis como a Phalaenopsis."
+  },
+  {
+    "id": "plant-008",
+    "name": "Hibisco",
+    "species": "Hibiscus rosa-sinensis (hibisco-tropical) e Hibiscus syriacus (rosa-de-Sarom)",
+    "location": "a confirmar",
+    "category": "exterior",
+    "summary": "Inclui o hibisco-tropical e a rosa-de-Sarom, espécies com tolerância ao frio diferente.",
+    "care": ["luz", "rega", "solo", "adubação", "poda", "pragas", "floração", "toxicidade"],
+    "watering": "Regar generosamente na primavera e no verão sem encharcar; reduzir significativamente no outono e no inverno.",
+    "image": "../assets/images/plants/hibisco/hibisco_1.jpeg",
+    "gallery": [
+      "../assets/images/plants/hibisco/hibisco_2.jpeg",
+      "../assets/images/plants/hibisco/hibisco_3.jpeg",
+      "../assets/images/plants/hibisco/hibisco_4.jpeg"
+    ],
+    "photoCaptions": [
+      "Flor de hibisco rosa-avermelhada em destaque.",
+      "Hibiscos vermelhos em arbusto de folhagem verde.",
+      "Flor amarela de hibisco com centro vermelho.",
+      "Hibiscos vermelhos numa sebe florida."
+    ],
+    "careGuide": [
+      {
+        "title": "Luz e localização",
+        "text": "Precisa de sol pleno ou muita luminosidade, idealmente 4 a 6 horas de sol direto por dia para produzir botões florais. Protege-o de geadas e ventos frios; o hibisco-tropical não tolera temperaturas abaixo de 5 °C."
+      },
+      {
+        "title": "Rega",
+        "text": "Na primavera e no verão, rega generosamente e mantém o solo húmido sem encharcar. Reduz significativamente a rega no outono e no inverno. Em vaso, rega quando a camada superior do substrato secar."
+      },
+      {
+        "title": "Solo e adubação",
+        "text": "Prefere solo fértil, rico em matéria orgânica, ligeiramente ácido a neutro e bem drenado. Aplica composto orgânico no início da primavera. Em vaso, aduba de duas em duas semanas da primavera ao final do verão com fertilizante rico em potássio e baixo em fósforo."
+      },
+      {
+        "title": "Poda",
+        "text": "Poda no final do inverno ou início da primavera para dar forma ao arbusto e estimular ramos novos, onde surgem as flores. Retira flores murchas e ramos secos ou cruzados."
+      },
+      {
+        "title": "Pragas e doenças",
+        "text": "Vigia afídeos nos botões, mosca-branca, cochonilha e ácaros (aranhiço-vermelho). A falta de água ou mudanças de local podem provocar queda prematura dos botões."
+      },
+      {
+        "title": "Floração",
+        "text": "Floresce do final da primavera ao outono. Cada flor dura apenas 1 a 2 dias, mas a planta continua a produzir botões."
+      },
+      {
+        "title": "Segurança",
+        "text": "Hibiscus rosa-sinensis não é tóxico para cães e gatos; as flores de H. sabdariffa também são usadas em infusões. Hibiscus syriacus pode causar desconforto gastrointestinal ligeiro se ingerido em grandes quantidades."
+      }
+    ],
+    "history": "Hibiscus rosa-sinensis é originário da Ásia Oriental tropical, incluindo o sul da China, e foi difundido pelas ilhas do Pacífico, onde se tornou símbolo do Havai. Chegou à Europa no século XVIII e é perenifólio e sensível ao frio. Hibiscus syriacus, apesar do nome, é nativo da China e da Coreia; é caducifólio e resiste melhor às geadas do interior de Portugal. No século XX, cruzamentos no Havai, na Florida e na Austrália produziram muitas cultivares de flores grandes, frisadas e bicolores ou tricolores."
+  },
+  {
+    "id": "plant-009",
+    "name": "Rosas de Santa Teresinha",
+    "species": "Rosa chinensis 'Minima' e roseiras miniatura (incluindo algumas variedades trepadeiras floribundas)",
+    "location": "a confirmar",
+    "category": "exterior",
+    "summary": "Roseiras miniatura de floração remontante, tradicionalmente conhecidas em Portugal como Rosas de Santa Teresinha.",
+    "care": ["luz", "rega", "solo", "adubação", "poda", "pragas", "floração", "toxicidade"],
+    "watering": "Regar regularmente na primavera e no verão, mantendo o substrato húmido sem deixar água estagnada.",
+    "image": "../assets/images/plants/rosas-santa-teresinha/rosa_santa_teresinha_1.jpeg",
+    "gallery": [
+      "../assets/images/plants/rosas-santa-teresinha/rosa_santa_teresinha_2.jpeg",
+      "../assets/images/plants/rosas-santa-teresinha/rosa_santa_teresinha_3.jpeg"
+    ],
+    "photoCaptions": [
+      "Roseiras miniatura com flores cor-de-rosa entre folhagem verde.",
+      "Pormenor de flores cor-de-rosa numa roseira miniatura.",
+      "Flores vermelhas numa roseira compacta no jardim."
+    ],
+    "careGuide": [
+      {
+        "title": "Luz e localização",
+        "text": "Precisam de sol pleno, pelo menos 5 a 6 horas de sol direto por dia. Em varandas ou interiores muito quentes, evita encostar o vaso a um vidro sem ventilação para não queimar as folhas."
+      },
+      {
+        "title": "Rega",
+        "text": "Como têm raízes mais superficiais, sobretudo em vaso, podem secar mais depressa do que as roseiras grandes. Na primavera e no verão, mantém o substrato húmido sem deixar água estagnada no prato. Rega junto à base e evita molhar a folhagem."
+      },
+      {
+        "title": "Solo e adubação",
+        "text": "Usa substrato fértil, rico em matéria orgânica e muito bem drenado. Em vaso, aduba de 15 em 15 dias da primavera ao outono com fertilizante rico em potássio. No solo, aplica composto na primavera e a meio do verão."
+      },
+      {
+        "title": "Poda",
+        "text": "No final do inverno, reduz os caules a cerca de metade da altura e elimina ramos finos, secos ou cruzados no centro. Retira semanalmente as flores murchas, cortando acima da primeira folha completa com cinco folíolos, para estimular novos botões."
+      },
+      {
+        "title": "Pragas e doenças",
+        "text": "Vigia ácaros (aranhiço-vermelho, frequente em vasos secos), afídeos, oídio e mancha-negra."
+      },
+      {
+        "title": "Floração",
+        "text": "A floração é contínua e remontante, da primavera ao outono."
+      },
+      {
+        "title": "Segurança",
+        "text": "Não são tóxicas para cães, gatos e cavalos. Tem atenção aos pequenos espinhos nos caules durante o manuseamento."
+      }
+    ],
+    "history": "Em Portugal, o nome Rosa de Santa Teresinha é tradicionalmente aplicado a roseiras miniatura de flores delicadas em cachos, associadas a Santa Teresa de Lisieux. As miniaturas são relacionadas com Rosa chinensis 'Minima', uma forma anã originária da China que chegou à Europa no início do século XIX, introduzida em Inglaterra por volta de 1810 como 'Rosa Lawrenceana'. Na década de 1910, o médico suíço Roulet redescobriu exemplares em vasos nas aldeias do Jura, associados à 'Rosa Roulettii'. Atualmente existem muitas cultivares anãs para vasos e bordaduras."
+  },
+  {
+    "id": "plant-010",
+    "name": "Arbustos",
+    "species": "Espécies ornamentais lenhosas (Alfeneiro, Loureiro-cerejo, Fotínia, Buxo, Escalónia e Viburno)",
+    "location": "a confirmar",
+    "category": "exterior",
+    "summary": "Grupo de arbustos ornamentais lenhosos, incluindo espécies de sebe, folhagem colorida e floração.",
+    "care": ["luz", "rega", "solo", "adubação", "poda", "pragas", "floração", "toxicidade"],
+    "watering": "Regar regular e profundamente nos primeiros 1 a 2 anos; depois, regar em profundidade durante períodos prolongados de seca.",
+    "image": "../assets/images/plants/arbustos/arbusto_1.jpeg",
+    "gallery": [
+      "../assets/images/plants/arbustos/arbusto_2.jpeg",
+      "../assets/images/plants/arbustos/arbusto_3.jpeg",
+      "../assets/images/plants/arbustos/arbusto_4.jpeg",
+      "../assets/images/plants/arbustos/arbusto_5.jpeg",
+      "../assets/images/plants/arbustos/arbusto_6.jpeg"
+    ],
+    "photoCaptions": [
+      "Arbusto coberto de pequenas flores brancas e rosadas.",
+      "Pormenor de flores claras entre folhas verdes brilhantes.",
+      "Arbustos ornamentais com floração rosa num jardim.",
+      "Flor vermelha em forma de escova num arbusto.",
+      "Flores cor-de-rosa entre ramos e folhas.",
+      "Arbusto de floração azul-violeta."
+    ],
+    "careGuide": [
+      {
+        "title": "Luz e localização",
+        "text": "As necessidades variam conforme a espécie. A maioria dos arbustos de floração ou folhagem colorida, como Fotínia e Escalónia, prefere sol pleno a meia-sombra. Arbustos persistentes como Buxo, Loureiro-cerejo e Camélia toleram bem meia-sombra."
+      },
+      {
+        "title": "Rega",
+        "text": "Nos primeiros 1 a 2 anos após a plantação, rega regular e profundamente para estabelecer as raízes. Arbustos adultos instalados no solo precisam de rega sobretudo em períodos prolongados de seca no verão; faz uma rega profunda cerca de uma vez por semana nessas condições."
+      },
+      {
+        "title": "Solo e adubação",
+        "text": "Preferem solo profundo, fértil e bem drenado. Melhora a cova de plantação com composto orgânico ou estrume curtido. No início da primavera, aplica cobertura morta de casca de pinheiro ou composto à volta da base para conservar a humidade e controlar ervas daninhas. Aduba uma a duas vezes por ano, no início da primavera e do verão, com adubo orgânico ou de libertação lenta."
+      },
+      {
+        "title": "Poda",
+        "text": "No final do inverno, remove ramos mortos, doentes, danificados ou cruzados. Sebes de buxo, alfeneiro ou fotínia podem ser podadas uma ou duas vezes por ano, no final da primavera e do verão. Arbustos que florescem na primavera, como lilás e forsítia, devem ser podados logo após a floração para não remover os botões do ano seguinte."
+      },
+      {
+        "title": "Pragas e doenças",
+        "text": "Vigia afídeos, cochonilhas, lagartas como as da traça-do-buxo, ácaros, oídio e fungos radiculares em solos encharcados."
+      },
+      {
+        "title": "Floração",
+        "text": "A época varia conforme a espécie: pode ocorrer na primavera, no verão ou, em alguns viburnos e medronheiros, no outono ou inverno."
+      },
+      {
+        "title": "Segurança",
+        "text": "A toxicidade depende da espécie. Loureiro-cerejo (Prunus laurocerasus), Buxo (Buxus) e Loendro (Nerium oleander), entre outros arbustos comuns, são tóxicos para animais e pessoas."
+      }
+    ],
+    "history": "Os arbustos formam a estrutura permanente de muitos jardins. Desde a Roma Antiga e os jardins renascentistas e barrocos, plantas persistentes como Buxus sempervirens e murta foram usadas em sebes geométricas e topiaria. As expedições botânicas dos séculos XVIII e XIX trouxeram da Ásia Oriental e das Américas arbustos como fotínias, camélias, rododendros, forsítias e espireias. Atualmente, a jardinagem em Portugal valoriza também arbustos autóctones e mediterrânicos, como medronheiro, aroeira, folhado e alecrim-bravo, pela resistência à seca e baixa manutenção."
+  },
+  {
+    "id": "plant-011",
+    "name": "Bordões de São José",
+    "species": "Alcea rosea (malva-rosa / malvaísco-de-jardim)",
+    "location": "a confirmar",
+    "category": "exterior",
+    "summary": "Malva-rosa de hastes altas e flores sucessivas, tradicional em quintais e junto a muros.",
+    "care": ["luz", "rega", "solo", "adubação", "poda", "pragas", "floração", "toxicidade"],
+    "watering": "Regar regularmente durante o crescimento; depois de estabelecida, tolera períodos moderados de seca.",
+    "image": "../assets/images/plants/bordoes-sao-jose/bordoes_sao_jose_1.jpeg",
+    "gallery": [
+      "../assets/images/plants/bordoes-sao-jose/bordoes_sao_jose_1.jpeg",
+      "../assets/images/plants/bordoes-sao-jose/bordoes_sao_jose_2.jpeg",
+      "../assets/images/plants/bordoes-sao-jose/bordoes_sao_jose_3.jpeg",
+      "../assets/images/plants/bordoes-sao-jose/bordoes_sao_jose_4.jpeg",
+      "../assets/images/plants/bordoes-sao-jose/bordoes_sao_jose_5.jpeg",
+      "../assets/images/plants/bordoes-sao-jose/bordoes_sao_jose_6.jpeg",
+      "../assets/images/plants/bordoes-sao-jose/bordoes_sao_jose_7.jpeg",
+      "../assets/images/plants/bordoes-sao-jose/bordoes_sao_jose_8.jpeg",
+      "../assets/images/plants/bordoes-sao-jose/bordoes_sao_jose_9.jpeg"
+    ],
+    "photoCaptions": [
+      "Bordões de São José — flores rosa",
+      "Bordões de São José — flores púrpura",
+      "Bordões de São José — flores dobradas cor-de-rosa claro",
+      "Bordões de São José — flores rosa com centro escuro",
+      "Bordões de São José — flor rosa",
+      "Bordões de São José — flor vermelha",
+      "Bordões de São José — flores rosa na haste",
+      "Bordões de São José — pormenor de uma flor magenta",
+      "Bordões de São José — pormenor de uma flor magenta"
+    ],
+    "careGuide": [
+      {
+        "title": "Luz e localização",
+        "text": "Precisa de sol pleno, pelo menos 6 horas de sol direto por dia. Planta-a junto a muros, cercas ou locais abrigados do vento, pois as hastes podem atingir 2 metros e tombar."
+      },
+      {
+        "title": "Rega",
+        "text": "Durante o crescimento, na primavera e no verão, rega regularmente para manter o solo ligeiramente húmido. Depois de enraizada, tolera períodos moderados de seca graças à raiz principal profunda. Rega junto à base e evita molhar as folhas para reduzir o risco de ferrugem."
+      },
+      {
+        "title": "Solo e adubação",
+        "text": "Prefere solo profundo, fértil, rico em matéria orgânica e bem drenado. Incorpora composto orgânico na primavera e aplica ligeiramente um fertilizante rico em potássio no início da floração."
+      },
+      {
+        "title": "Poda",
+        "text": "Corta as hastes florais rente ao solo no final do verão ou no outono, depois da floração e quando estiverem secas. Retira de imediato as folhas inferiores com manchas alaranjadas e deita-as no lixo, não na compostagem."
+      },
+      {
+        "title": "Pragas e doenças",
+        "text": "A ferrugem da malva (Puccinia malvacearum) causa pústulas alaranjadas na página inferior das folhas. Também podem surgir lesmas e caracóis nas folhas jovens, afídeos e escaravelhos."
+      },
+      {
+        "title": "Floração",
+        "text": "Floresce no verão, entre junho e agosto. As flores abrem sucessivamente de baixo para cima ao longo de espigas verticais altas."
+      },
+      {
+        "title": "Segurança",
+        "text": "Não é tóxica para cães, gatos e cavalos. As flores são comestíveis e podem ser usadas para decorar saladas ou preparar infusões."
+      }
+    ],
+    "history": "Alcea rosea é originária do sudoeste da China e da Ásia Central e foi introduzida na Europa antes do século XV, possivelmente através das Cruzadas. Em Portugal, o nome Bordões de São José evoca as hastes floridas que lembram o cajado associado ao santo; é uma presença tradicional em quintais e junto às paredes das casas. É geralmente bienal, formando folhagem no primeiro ano e florindo no segundo, mas ressemeia-se espontaneamente. Existem variedades simples, semidobradas e dobradas, em cores do branco e rosa ao amarelo, vermelho e quase preto."
   }
 ]

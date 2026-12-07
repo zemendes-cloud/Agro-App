@@ -40,3 +40,22 @@ O catálogo público `catalog/` é apresentado em `pages/plant-catalog.html`, co
 No catálogo, `image` e `gallery` guardam os caminhos relativos às fotografias estáticas em `assets/images/plants/`, servidas pelo Firebase Hosting. `photoCaptions` guarda as legendas na mesma ordem de `image` seguida de `gallery`; cada legenda aparece ao selecionar a fotografia correspondente. Os campos opcionais `careGuide` (lista de objetos com `title` e `text`) e `history` (texto) apresentam informação adicional na ficha individual.
 
 A ferramenta local `seed.html` grava no Firestore os caminhos e restantes dados do `plants-seed.json`, sem enviar os ficheiros para Storage. O `seed.html` está excluído do Hosting e não deve ser publicado.
+
+## Sincronizar o catálogo no Cloud Shell
+
+O script `scripts/seed_catalog_cloudshell.py` lê o `plants-seed.json` e substitui atomicamente os documentos correspondentes em `catalog/`. Não elimina documentos que não estejam na lista. As imagens locais devem também ser publicadas no Hosting para que os caminhos guardados no Firestore estejam disponíveis.
+
+No Cloud Shell, a partir de uma cópia atualizada deste repositório, confirma o projeto e faz primeiro a pré-visualização:
+
+```bash
+gcloud config set project agro-app-f88c2
+python3 scripts/seed_catalog_cloudshell.py
+```
+
+Se a lista e o projeto estiverem corretos, grava os documentos:
+
+```bash
+python3 scripts/seed_catalog_cloudshell.py --apply
+```
+
+O comando de gravação usa a identidade Google autenticada no Cloud Shell, que precisa de permissões de escrita no Firestore. Publica os ficheiros estáticos separadamente com `firebase deploy --only hosting`; não publiques `seed.html`.

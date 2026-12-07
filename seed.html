@@ -74,7 +74,9 @@
             photoCaptions: Array.isArray(data.photoCaptions) ? data.photoCaptions : [],
             careGuide: Array.isArray(data.careGuide) ? data.careGuide : [],
             history: typeof data.history === "string" ? data.history : "",
-            watering: WATERING_LABELS[data.wateringFrequency] || "",
+            watering: typeof data.watering === "string" && data.watering.trim()
+              ? data.watering.trim()
+              : WATERING_LABELS[data.wateringFrequency] || "",
             status: "Saudável",
             updatedAt: serverTimestamp()
           };
